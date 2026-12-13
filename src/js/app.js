@@ -764,15 +764,43 @@ function initParallaxAndCursor() {
   });
 }
 
-function hidePageLoader() {
-  const loader = document.getElementById("pageLoader");
-  if (!loader) return;
-  requestAnimationFrame(() => {
+(function() {
+  function initLoading() {
+    const loadingScreen = document.getElementById('loadingScreen');
+    const mainHeader = document.getElementById('mainHeader');
+    if (!loadingScreen) return;
+    
+    if (document.readyState === 'complete') {
+      setTimeout(() => {
+        loadingScreen.classList.add('hidden');
+      }, 1500);
+    } else {
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          loadingScreen.classList.add('hidden');
+        }, 1500);
+      });
+    }
+    
     setTimeout(() => {
-      loader.classList.add("is-hidden");
-    }, 220);
-  });
-}
+      if (!loadingScreen.classList.contains('hidden')) {
+        loadingScreen.classList.add('hidden');
+      }
+    }, 2000);
+    
+    if (mainHeader) {
+      window.addEventListener('scroll', () => {
+        mainHeader.classList.toggle('shrink', window.scrollY > 50);
+      }, { passive: true });
+    }
+  }
+  
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLoading);
+  } else {
+    initLoading();
+  }
+})();
 
 document.addEventListener("DOMContentLoaded", () => {
   renderProfile();
@@ -782,5 +810,4 @@ document.addEventListener("DOMContentLoaded", () => {
   initRippleEffect();
   initScrollReveal();
   initParallaxAndCursor();
-  hidePageLoader();
 });

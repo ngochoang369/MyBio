@@ -1,0 +1,8 @@
+.loading-screen { position:fixed; inset:0; z-index:9999; background:var(--bg-elevated); display:flex; align-items:center; justify-content:center; transition:opacity 0.5s, visibility 0.5s; opacity:1; visibility:visible; }
+.loading-screen.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+.loading-content { text-align:center; }
+.loading-icon { margin-bottom:24px; }
+.loading-bar-track { width:180px; height:4px; background:rgba(128,128,128,0.2); border-radius:2px; margin:0 auto 16px; overflow:hidden; }
+.loading-bar-fill { height:100%; width:0%; background:var(--accent-gradient); border-radius:2px; animation:loadingFill 1.8s ease-in-out forwards; }
+.loading-text { font-size:14px; color:var(--text-tertiary); font-weight:500; }
+@keyframes loadingFill { 0%{width:0%;} 100%{width:100%;} }

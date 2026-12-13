@@ -59,44 +59,6 @@
 }
 
 /* ==========================================================================
-   PAGE LOADER
-   ========================================================================== */
-.page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  background: var(--bg-page);
-  transition: opacity 420ms var(--ease-ios), visibility 420ms var(--ease-ios);
-}
-
-.page-loader.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.loader-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.loader-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulseScale 1s ease-in-out infinite;
-}
-
-/* ==========================================================================
    AMBIENT BACKGROUND (White Aesthetic + Pastel Blue Glow + Blobs + Noise)
    ========================================================================== */
 .ambient-bg {
