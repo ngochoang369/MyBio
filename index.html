@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ngọc Hoàng — Product Designer &amp; Creative Developer</title>
+  <meta name="description" content="Trang BioLink cá nhân của Ngọc Hoàng — Product Designer &amp; Creative Developer tại TP. Hồ Chí Minh." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Ngọc Hoàng — Product Designer &amp; Creative Developer" />
+  <meta property="og:description" content="Kết nối mạng xã hội, dự án nổi bật" />
+  <meta property="og:image" content="/public/img/avatar.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%235AC8FA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='-apple-system,sans-serif' font-size='28' font-weight='700'%3EMK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <script src="/src/js/app.js" defer></script>
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="pageLoader" class="page-loader" aria-hidden="true">
+    <div class="loader-pill glass-surface">
+      <span class="loader-dot"></span>
+      <span class="loader-text">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Custom Desktop Cursor -->
+  <div id="customCursor" class="custom-cursor" aria-hidden="true"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="bg-radial-glow"></div>
+    <div class="bg-blob blob-1" data-parallax="0.03"></div>
+    <div class="bg-blob blob-2" data-parallax="-0.025"></div>
+    <div class="bg-blob blob-3" data-parallax="0.02"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <header class="top-bar">
+    <nav class="top-bar-inner glass-surface" aria-label="Thanh điều hướng nhanh">
+      <button type="button" id="topQrBtn" class="icon-btn" aria-label="Mở mã QR và chia sẻ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"></path>
+        </svg>
+      </button>
+
+      <div class="top-bar-title" id="topBarTitle">@devregish369</div>
+
+      <div class="top-bar-actions">
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Chuyển chế độ Sáng / Tối" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="topShareBtn" class="icon-btn" aria-label="Chia sẻ hồ sơ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <section class="profile-header" aria-label="Thông tin cá nhân">
+      <div class="avatar-stage stagger-item">
+        <div class="avatar-glow" aria-hidden="true"></div>
+        <div class="avatar-ring">
+          <img id="profileAvatar" src="/public/img/avatar.png" alt="avt" class="avatar-img" width="124" height="124" />
+        </div>
+        <span class="status-badge-dot" title="Đang trực tuyến" aria-hidden="true"></span>
+      </div>
+
+      <div class="profile-identity stagger-item">
+        <div class="name-row">
+          <h1 id="profileName" class="profile-name">Ngọc Hoàng</h1>
+          <span class="verified-badge" title="Tài khoản đã xác minh" aria-label="Đã xác minh">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.39 1.84 2.98-.32 1.15 2.77 2.68 1.37-.48 2.96L22 13.5l-1.28 2.88.48 2.96-2.68 1.37-1.15 2.77-2.98-.32L12 22l-2.39-1.84-2.98.32-1.15-2.77-2.68-1.37.48-2.96L2 13.5l1.28-2.88-.48-2.96 2.68-1.37 1.15-2.77 2.98.32L12 2zm-1.1 13.3l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/>
+            </svg>
+          </span>
+        </div>
+        <p id="profileUsername" class="profile-username">@devregish369_</p>
+      </div>
+
+      <p id="profileBio" class="profile-bio stagger-item"></p>
+
+      <div class="profile-meta stagger-item">
+        <span class="meta-pill glass-surface">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span id="profileLocation">TP. Hồ Chí Minh, Việt Nam</span>
+        </span>
+        <span class="meta-pill meta-online glass-surface">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="profileOnlineText">Đang hoạt động</span>
+        </span>
+      </div>
+
+      <!-- Quick Social Icon Bar -->
+      <div id="quickSocials" class="quick-socials stagger-item" aria-label="Liên kết nhanh mạng xã hội"></div>
+
+      <!-- Quick Action Pill Buttons -->
+      <div class="profile-actions stagger-item">
+        <button type="button" id="copyLinkBtn" class="action-pill action-primary ripple-target">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Sao chép Link</span>
+        </button>
+        <button type="button" id="openShareModalBtn" class="action-pill action-glass glass-surface ripple-target">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>Chia sẻ &amp; QR</span>
+        </button>
+      </div>
+    </section>
+    
+    <section class="section-block reveal" aria-labelledby="statsHeading">
+      <div class="section-header">
+        <h2 id="statsHeading" class="section-title">Thống kê</h2>
+        <span class="section-subtitle">Cập nhật trực tiếp</span>
+      </div>
+      <div id="statsGrid" class="stats-grid"></div>
+    </section>
+    
+    <section class="section-block reveal" aria-labelledby="musicHeading">
+      <div class="section-header">
+        <h2 id="musicHeading" class="section-title">Âm thanh</h2>
+        <span class="section-subtitle">Audio style</span>
+      </div>
+      <div class="music-card glass-surface" id="musicPlayer">
+        <div class="music-top">
+          <div class="album-cover-wrap">
+            <img id="musicCover" src="/public/img/featured-glass.png" alt="Ảnh bìa bài hát" class="album-cover" loading="lazy" />
+            <div class="equalizer" id="musicEqualizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="music-info">
+            <span class="music-badge">NOW PLAYING</span>
+            <h3 id="musicTitle" class="music-title">Midnight Glass</h3>
+            <p id="musicArtist" class="music-artist">Lofi Studio Session</p>
+          </div>
+          <button type="button" id="musicPlayBtn" class="play-btn ripple-target" aria-label="Phát hoặc tạm dừng nhạc">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1.5"/>
+              <rect x="14" y="4" width="4" height="16" rx="1.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="music-progress-wrap">
+          <input type="range" id="musicProgress" class="ios-slider progress-slider" min="0" max="100" value="0" aria-label="Tiến độ bài hát" />
+          <div class="music-times">
+            <span id="musicCurrentTime">0:00</span>
+            <span id="musicDuration">2:48</span>
+          </div>
+        </div>
+
+        <div class="music-volume-wrap">
+          <button type="button" id="musicMuteBtn" class="volume-btn" aria-label="Tắt hoặc bật âm thanh">
+            <svg class="vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <input type="range" id="musicVolume" class="ios-slider volume-slider" min="0" max="100" value="75" aria-label="Âm lượng" />
+          <span id="musicModeTag" class="music-mode-tag">Audio Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block reveal" aria-labelledby="featuredHeading">
+      <div class="section-header">
+        <h2 id="featuredHeading" class="section-title">Nổi bật</h2>
+        <span class="section-subtitle">Dự án chọn lọc</span>
+      </div>
+      <div id="featuredGrid" class="featured-grid"></div>
+    </section>
+
+    <section class="section-block reveal" aria-labelledby="linksHeading">
+      <div class="section-header">
+        <h2 id="linksHeading" class="section-title">Liên kết</h2>
+        <span class="section-subtitle" id="linksCountLabel">...</span>
+      </div>
+      <div id="linksList" class="links-list" role="list"></div>
+    </section>
+
+    <footer class="app-footer reveal">
+      <p id="footerText">Copyright © 2026 Ngọc Hoàng. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+    <div class="modal-sheet glass-surface" id="shareModalSheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="shareModalTitle" class="modal-title">Chia sẻ hồ sơ</h2>
+        <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Đóng cửa sổ chia sẻ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-frame">
+          <canvas id="qrCanvas" width="184" height="184" aria-label="Mã QR truy cập nhanh hồ sơ"></canvas>
+        </div>
+        <p class="qr-caption">Quét mã QR bằng Camera</p>
+        <p id="modalUrlPreview" class="qr-url-preview"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="modalCopyBtn" class="modal-btn modal-btn-primary ripple-target">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Sao chép đường dẫn</span>
+        </button>
+        <button type="button" id="modalNativeShareBtn" class="modal-btn modal-btn-secondary ripple-target">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+          <span>Chia sẻ qua hệ thống</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div id="dynamicMusicPill" class="dynamic-pill" role="region" aria-label="Trình phát nhạc thu gọn" hidden>
+    <img id="pillCover" class="pill-cover" src="assets/featured-glass.png" alt="Ảnh bìa bài hát" />
+    <div class="pill-meta">
+      <span id="pillTitle" class="pill-title">Midnight Glass</span>
+      <span id="pillArtist" class="pill-artist">Lofi Studio Session</span>
+    </div>
+    <div class="pill-equalizer" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <button type="button" id="pillPlayBtn" class="pill-play-btn" aria-label="Phát hoặc tạm dừng nhạc">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v14l11-7-11-7z"/>
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" rx="1.5"/>
+        <rect x="14" y="4" width="4" height="16" rx="1.5"/>
+      </svg>
+    </button>
+  </div>
+
+
+  <div id="iosToast" class="ios-toast glass-surface" role="status" aria-live="polite" hidden>
+    <span class="toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </span>
+    <span id="toastMessage" class="toast-message">Đã sao chép liên kết</span>
+  </div>
+
+  <script src="/src/js/core/security.js"></script>
+</body>
+</html>
