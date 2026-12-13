@@ -164,12 +164,13 @@
   left: 50%;
   bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 150;
-  width: min(calc(100vw - 32px), 265px);
-  padding: 8px 10px 8px 8px;
+  width: min(calc(100vw - 25px), 205px);
+  height: 45px;
+  padding: 2px 6px;
   border-radius: 999px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: rgba(18, 18, 22, 0.4);
   color: #ffffff;
   backdrop-filter: blur(24px) saturate(180%);
@@ -188,8 +189,8 @@
 }
 
 .pill-cover {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -208,7 +209,7 @@
 }
 
 .pill-title {
-  font-size: 0.84rem;
+  font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -217,7 +218,7 @@
 }
 
 .pill-artist {
-  font-size: 0.72rem;
+  font-size: 0.40rem;
   color: rgba(255, 255, 255, 0.65);
   white-space: nowrap;
   overflow: hidden;
@@ -228,7 +229,7 @@
   display: flex;
   align-items: flex-end;
   gap: 2.5px;
-  height: 16px;
+  height: 12px;
   padding: 0 2px;
 }
 
@@ -245,8 +246,8 @@
 .dynamic-pill.is-playing .pill-equalizer span:nth-child(4) { animation: pillEq 0.6s ease-in-out 0.1s infinite alternate; }
 
 .pill-play-btn {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
@@ -265,8 +266,8 @@
 }
 
 .pill-play-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 12px;
+  height: 12px;
 }
 
 .pill-play-btn .icon-pause {
