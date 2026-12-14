@@ -180,7 +180,7 @@
   cursor: pointer;
   opacity: 0;
   transform: translate(-50%, 96px) scale(0.86);
-  transition: transform 380ms var(--ease-spring), opacity 240ms ease;
+  transition: transform 380ms var(--ease-ios), opacity 240ms ease;
 }
 
 .dynamic-pill.is-visible {

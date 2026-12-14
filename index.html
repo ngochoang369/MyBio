@@ -17,10 +17,11 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%235AC8FA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='-apple-system,sans-serif' font-size='28' font-weight='700'%3EMK%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google Fonts -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 
   <link rel="stylesheet" href="/src/styles/main.css" />
   <script src="/src/js/app.js" defer></script>
@@ -29,8 +30,11 @@
   <!-- Loading Overlay -->
   <div id="loadingScreen" class="loading-screen" aria-hidden="true">
     <div class="loading-content">
-      <div class="loading-icon"><i class='bx bx-loader-alt bx-spin' style="font-size:64px;color:var(--accent)"></i></div>
-      <div class="loading-bar-track"><div class="loading-bar-fill"></div></div>
+      <div class="three-body">
+        <div class="three-body__dot"></div>
+        <div class="three-body__dot"></div>
+        <div class="three-body__dot"></div>
+      </div>
       <p class="loading-text">Đang tải...</p>
     </div>
   </div>
@@ -47,17 +51,20 @@
   </div>
 
   <header class="top-bar">
-    <nav class="top-bar-inner glass-surface" aria-label="Thanh điều hướng nhanh">
-      <button type="button" id="topQrBtn" class="icon-btn" aria-label="Mở mã QR và chia sẻ">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-          <path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"></path>
-        </svg>
-      </button>
-
+    <nav class="top-bar-inner glass-surface" aria-label="top bar">
+      <button type="button" id="topQrBtn" class="icon-btn" aria-label="Mở mã QR và chia sẻ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"></path></svg></button>
+      <div class="search-header-wrapper">
+        <div class="search-header-box glass-card">
+          <i class='bx bx-search search-header-icon'></i>
+          <input type="text" id="headerSearchInput" class="search-header-input" placeholder="Tìm ứng dụng..." autocomplete="off">
+          <button id="clearHeaderSearch" class="search-clear-btn" style="display:none"><i class='bx bx-x'></i></button>
+        </div>
+        <div id="searchDropdown" class="search-dropdown" style="display:none"></div>
+      </div>
+      
       <div class="top-bar-title" id="topBarTitle">@devregish369</div>
+      
+      <button id="searchTriggerBtn" class="icon-btn" aria-label="Tìm kiếm"><i class='bx bx-search'></i></button>
 
       <div class="top-bar-actions">
         <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Chuyển chế độ Sáng / Tối" aria-pressed="false">
@@ -139,7 +146,7 @@
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
           </svg>
-          <span>Chia sẻ &amp; QR</span>
+          <span>Chia sẻ</span>
         </button>
       </div>
     </section>
@@ -288,6 +295,21 @@
       </svg>
     </button>
   </div>
+  
+  <!-- Search Overlay -->
+  <div id="searchOverlay" class="search-overlay" aria-hidden="true">
+    <div class="search-overlay-card" id="searchOverlayCard">
+      <div class="search-overlay-header">
+        <div class="search-input-box glass-card">
+          <i class='bx bx-search'></i>
+          <input type="text" id="searchOverlayInput" class="search-input-field" placeholder="Tìm ứng dụng..." autocomplete="off">
+          <button id="clearSearchBtn" class="icon-btn" style="display:none;" aria-label="Xoá"><i class='bx bx-x'></i></button>
+        </div>
+        <button id="closeSearchOverlay" class="icon-btn" aria-label="Đóng"><i class='bx bx-x' style="font-size:24px;"></i></button>
+      </div>
+      <div id="searchOverlayResults" class="search-results-list"></div>
+    </div>
+  </div>
 
 
   <div id="iosToast" class="ios-toast glass-surface" role="status" aria-live="polite" hidden>
@@ -300,5 +322,7 @@
   </div>
 
   <script src="/src/js/core/security.js"></script>
+  <script src="/src/js/core/apps.js"></script>
+  <script src="/src/js/component/overlay/search.js"></script>
 </body>
 </html>
