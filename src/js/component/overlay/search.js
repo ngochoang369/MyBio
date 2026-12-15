@@ -111,7 +111,7 @@
                 elements.results.innerHTML = `
                     <p style="text-align:center;color:var(--text-tertiary);padding:40px;">
                         <i class='bx bx-search-alt' style="font-size:24px;"></i><br>
-                        Không tìm thấy kết quả!
+                        Không có dữ liệu!
                     </p>`;
                 return;
             }

@@ -70,3 +70,5 @@ window.apps = [
 window.dispatchEvent(new CustomEvent('appsReady', { detail: window.apps }));
 console.log('Broadcast event appsReady');
 console.log('Apps is load:', window.apps.length);
+
+// do not use this file Look for the "featured" section in the app.js file.

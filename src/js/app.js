@@ -2,11 +2,11 @@ const profile = {
   name: "Ngọc Hoàng",
   username: "@devregish369_",
   avatar: "/public/img/avatar.png",
-  bio: "Product Designer & Android Backend Developer. Đam mê tối giản và trải nghiệm người dùng mượt mà.",
+  bio: "Nhà thiết kế sản phẩm & Lập trình viên Backend & Android. Đam mê tối giản và trải nghiệm người dùng mượt mà.",
   location: "TP. Hồ Chí Minh, Việt Nam",
   onlineStatus: "Đang trực tuyến",
   profileUrl: "https://minhkhoi.design",
-  footerText: "Copyright © 2026 Ngọc Hoàng. All rights reserved.",
+  footerText: "Bản quyền Ngọc Hoàng © 2022-2026. Mọi quyền được bảo lưu.",
 
   stats: [
     { label: "Người theo dõi", value: "23.8K", trend: "+12%", icon: "users" },
@@ -168,9 +168,9 @@ function renderProfile() {
     card.innerHTML = `
       <div class="stat-top">
         <span class="stat-icon" aria-hidden="true">${ICONS[stat.icon] || ICONS.activity}</span>
+        <span class="stat-value">${resolvedVal}</span>
         <span class="stat-trend">${stat.trend}</span>
       </div>
-      <div class="stat-value">${resolvedVal}</div>
       <div class="stat-label">${stat.label}</div>
     `;
     statsFrag.appendChild(card);
