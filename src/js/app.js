@@ -560,35 +560,33 @@ async function triggerNativeShare() {
 }
 
 function drawStyledQrMatrix(canvas, text) {
+  if (typeof qrcode !== "function") {
+    console.warn("Thư viện qrcode-generator chưa được tải.");
+    return;
+  }
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
+  const qr = qrcode(0, "M"); // Tự chọn kích thước nhỏ nhất, sửa lỗi mức M (15%)
+  qr.addData(text);
+  qr.make();
+
   const ctx = canvas.getContext("2d");
   const size = canvas.width;
-  const cells = 25;
-  const pad = 12;
+  const cells = qr.getModuleCount();
+  const pad = 12; // Quiet zone để camera dễ bắt nét
   const cellSize = (size - pad * 2) / cells;
-  
+
+  // Nền trắng
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, size, size);
-  
-  let seed = 2166136261;
-  for (let i = 0; i < text.length; i++) {
-    seed ^= text.charCodeAt(i);
-    seed = Math.imul(seed, 16777619);
-  }
-  
-  function nextBit() {
-    seed ^= seed << 13;
-    seed ^= seed >>> 17;
-    seed ^= seed << 5;
-    return (seed >>> 0) % 2 === 0;
-  }
-  
+
   function isFinderZone(r, c) {
     const inTopLeft = r < 7 && c < 7;
     const inTopRight = r < 7 && c >= cells - 7;
     const inBottomLeft = r >= cells - 7 && c < 7;
     return inTopLeft || inTopRight || inBottomLeft;
   }
-  
+
   function drawFinder(startR, startC) {
     ctx.fillStyle = "#1d1d1f";
     ctx.fillRect(pad + startC * cellSize, pad + startR * cellSize, 7 * cellSize, 7 * cellSize);
@@ -597,35 +595,33 @@ function drawStyledQrMatrix(canvas, text) {
     ctx.fillStyle = "#007aff";
     ctx.fillRect(pad + (startC + 2) * cellSize, pad + (startR + 2) * cellSize, 3 * cellSize, 3 * cellSize);
   }
-  
+
+  // Vẽ 3 cụm định vị ở 3 góc
   drawFinder(0, 0);
   drawFinder(0, cells - 7);
   drawFinder(cells - 7, 0);
-  
+
+  // Vẽ các điểm dữ liệu thật từ ma trận QR
   ctx.fillStyle = "#1d1d1f";
   for (let r = 0; r < cells; r++) {
     for (let c = 0; c < cells; c++) {
       if (isFinderZone(r, c)) continue;
-      if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c >= cells - 8) || (c === cells - 8 && r < 8) || (r === cells - 8 && c < 8) || (c === 7 && r >= cells - 8)) {
-        continue;
-      }
-      if (r === 6 || c === 6) {
-        if ((r + c) % 2 === 0) {
-          ctx.fillRect(pad + c * cellSize, pad + r * cellSize, cellSize - 0.6, cellSize - 0.6);
-        }
-        continue;
-      }
-      if (nextBit()) {
-        ctx.beginPath();
+      if (qr.isDark(r, c)) {
         const x = pad + c * cellSize;
         const y = pad + r * cellSize;
-        const s = cellSize - 0.7;
-        ctx.roundRect(x, y, s, s, 1.5);
+        const s = cellSize - 0.5;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === "function") {
+          ctx.roundRect(x, y, s, s, 1.5);
+        } else {
+          ctx.rect(x, y, s, s);
+        }
         ctx.fill();
       }
     }
   }
 }
+
 
 function initShareModal() {
   const modal = document.getElementById("shareModal");

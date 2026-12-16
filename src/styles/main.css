@@ -1,7 +1,7 @@
 @import url("/src/styles/base.css");
 @import url("/src/styles/component/overlay/overlay.css");
 @import url("/src/styles/layout/header.css");
-@import url("/src/styles/layout/search.css");
+@import url("/src/styles/component/navigation.css");
 @import url("/src/styles/layout/fab.css");
 
 :root {
@@ -135,7 +135,7 @@
   --btn-glass-hover: rgba(255, 255, 255, 0.4);
   --btn-active: rgba(241, 241, 241, 0.1);
   --btn-primary: #6D70FF;
-  --send-btn: #fff
+  --send-btn: #fff;
   --send-btn-disabled: rgba(255, 255, 255, 0.8);
   
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.1);

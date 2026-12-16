@@ -25,7 +25,7 @@
   
   <link rel="stylesheet" href="/src/styles/main.css">
   <link rel="stylesheet" href="/src/styles/layout/loader.css">
-  <script src="/src/js/app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 </head>
 <body>
   <!-- Loading Overlay -->
@@ -53,20 +53,14 @@
 
   <header class="top-bar">
     <nav class="top-bar-inner glass-surface" aria-label="top bar">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Menu">
+        <i class="bx bx-menu"></i>
+      </button>
       <button type="button" id="topQrBtn" class="icon-btn" aria-label="Mở mã QR và chia sẻ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"></path></svg></button>
-      <div class="search-header-wrapper">
-        <div class="search-header-box glass-card">
-          <i class='bx bx-search search-header-icon'></i>
-          <input type="text" id="headerSearchInput" class="search-header-input" placeholder="Tìm ứng dụng..." autocomplete="off">
-          <button id="clearHeaderSearch" class="search-clear-btn" style="display:none"><i class='bx bx-x'></i></button>
-        </div>
-        <div id="searchDropdown" class="search-dropdown" style="display:none"></div>
-      </div>
       
       <div class="top-bar-title" id="topBarTitle">@devregish369</div>
 
       <div class="top-bar-actions">
-        <button id="searchTriggerBtn" class="icon-btn" aria-label="Tìm kiếm"><i class='bx bx-search'></i></button>
         <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Chuyển chế độ Sáng / Tối" aria-pressed="false">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -250,6 +244,88 @@
       <a href="#" style="text-decoration: none;">Chính sách bảo mật | Điều khoản</a>
     </footer>
   </main>
+  
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__header">
+      <div class="sidebar__logo">
+        <img class="sidebar-img" src="/public/img/icon-512.png" alt="sidebar-lg">
+      </div>
+      <h3>Quản lý chi tiêu</h3>
+      <button class="sidebar__close" id="sidebarClose">
+        <i class="bx bx-x"></i>
+      </button>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="#" class="sidebar__item active"><i class="bx bx-home"></i>
+        <span>Trang chủ</span>
+      </a>
+      
+      <a href="javascript:void(0)" onclick="window.showTransactionsOverlay()" class="sidebar__item"><i class="bx bx-list-ul"></i>
+        <span>Giao dịch</span>
+      </a>
+      
+      <a href="/chart" class="sidebar__item"><i class="bx bx-line-chart"></i>
+        <span>Biểu đồ</span>
+      </a>
+      
+      <a href="/zyinh" class="sidebar__item"><i class="bx bx-chat"></i>
+        <span>Zyinh AI</span>
+      </a>
+      
+      <div class="sidebar_divider"></div>
+      <a href="/reward" class="sidebar__item"><i class="bx bx-task"></i>
+        <span>Nhiệm vụ hàng ngày</span>
+      </a>
+      
+      <a href="/savings" class="sidebar__item"><i class="bx bx-money"></i>
+        <span>Kế hoạch Tiết kiệm</span>
+      </a>
+      
+      <a href="/limits" class="sidebar__item"><i class="bx bx-alarm-exclamation"></i>
+        <span>Hạn mức & Cảnh báo</span>
+      </a>
+      
+      <a href="/calendar" class="sidebar__item"><i class="bx bx-calendar"></i>
+        <span>Lịch chi tiêu</span>
+      </a>
+      
+      <a href="/yearly" class="sidebar__item"><i class="bx bx-calendar"></i>
+        <span>Tổng kết năm</span>
+      </a>
+      
+      <div class="sidebar_divider"></div>
+      <a href="/privacy" class="sidebar__item"><i class="bx bx-shield-quarter"></i>
+      <span>Chính sách bảo mật</span>
+      </a>
+      
+      <a href="/terms" class="sidebar__item"><i class="bx bx-file"></i>
+        <span>Điều khoản sử dụng</span>
+      </a>
+      
+      <a href="javascript:void(0)" onclick="window.showShareOverlay()" class="sidebar__item">
+        <i class="bx bx-share"></i>
+        <span>Chia sẻ thu thập</span>
+      </a>
+      
+      <a href="javascript:void(0)" onclick="window.showVipOverlay()" class="sidebar__item">
+        <i class="bx bx-crown"></i><span>Nâng cấp VIP</span>
+      </a>
+      
+      <a href="/contact" class="sidebar__item"><i class="bx bx-envelope"></i>
+        <span>Liên hệ</span>
+      </a>
+      
+      <a href="/profile" class="sidebar__item"><i class="bx bx-user"></i>
+        <span>Cá nhân</span>
+      </a>
+      
+      <div class="sidebar__folder">
+        <button class="btn logout-btn btn-block" id="logoutBtn">Đăng xuất</button>
+      </div>
+    </nav>
+  </aside>
 
   <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
     <div class="modal-sheet glass-surface" id="shareModalSheet">
@@ -311,22 +387,6 @@
       </svg>
     </button>
   </div>
-  
-  <!-- Search Overlay -->
-  <div id="searchOverlay" class="search-overlay" aria-hidden="true">
-    <div class="search-overlay-card" id="searchOverlayCard">
-      <div class="search-overlay-header">
-        <div class="search-input-box glass-card">
-          <i class='bx bx-search'></i>
-          <input type="text" id="searchOverlayInput" class="search-input-field" placeholder="Tìm dự án..." autocomplete="off">
-          <button id="clearSearchBtn" class="icon-btn" style="display:none;" aria-label="Xoá"><i class='bx bx-x'></i></button>
-        </div>
-        <button id="closeSearchOverlay" class="icon-btn" aria-label="Đóng"><i class='bx bx-x' style="font-size:24px;"></i></button>
-      </div>
-      <div id="searchOverlayResults" class="search-results-list"></div>
-    </div>
-  </div>
-
 
   <div id="iosToast" class="ios-toast glass-surface" role="status" aria-live="polite" hidden>
     <span class="toast-icon" aria-hidden="true">
@@ -336,9 +396,9 @@
     </span>
     <span id="toastMessage" class="toast-message">Đã sao chép liên kết</span>
   </div>
-
+  
+  <script src="./src/js/app.js" defer></script>
   <script src="/src/js/core/security.js"></script>
-  <script src="/src/js/core/apps.js"></script>
-  <script src="/src/js/component/overlay/search.js"></script>
+  <script src="/src/js/component/navigation.js"></script>
 </body>
 </html>
