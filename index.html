@@ -22,8 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-
-  <link rel="stylesheet" href="/src/styles/main.css" />
+  
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="stylesheet" href="/src/styles/layout/loader.css">
   <script src="/src/js/app.js" defer></script>
 </head>
 <body>
@@ -228,6 +229,21 @@
       </div>
       <div id="linksList" class="links-list" role="list"></div>
     </section>
+    
+    <div class="fab-menu" id="fabMenu">
+      <div class="fab-menu__items">
+        <button class="fab-menu__item" data-action="add" aria-label="Thêm giao dịch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Thêm giao dịch</span>
+        </button>
+        <button class="fab-menu__item" data-action="budget" aria-label="Ngân sách"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 9h11a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h11"/></svg>
+          <span>Ngân sách</span>
+        </button>
+        <button class="fab-menu__item" data-action="contact" aria-label="Liên hệ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Liên hệ</span>
+        </button>
+      </div>
+      <button class="fab-menu__main" id="fabMainBtn" aria-label="Mở menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
 
     <footer class="app-footer reveal">
       <p id="footerText">Bản quyền RSpace © 2022-2026. Mọi quyền được bảo lưu.</p>
