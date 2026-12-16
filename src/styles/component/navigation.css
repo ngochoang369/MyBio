@@ -13,7 +13,7 @@
   border-bottom-right-radius: 12px;
   border-right: 1px solid var(--border-divider);
   overflow: hidden;
-  z-index: 201;
+  z-index: 1001;
   opacity: 0;
   transform: translateX(-100%) scale(.96);
   transform-origin: left center;
