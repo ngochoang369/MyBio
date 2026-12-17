@@ -12,13 +12,17 @@
   width:52px;
   height:52px;
   border-radius:50%;
-  border:none;
   color:white;
   display:flex;
   align-items:center;
   justify-content:center;
-  cursor:pointer;
-  transition: box-shadow var(--dur-med) var(--ease-ios), background-color var(--dur-med) var(--ease-ios);
+  color: var(--text-primary);
+  background: var(--bg-glass);
+  backdrop-filter: blur(4px);
+  border: 1.2px solid var(--border-subtle);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: box-shadow var(--dur-med) var(--ease-ios), opacity 240ms ease;
 }
 .fab-menu__main svg{transition:transform 0.3s ease,opacity 0.3s ease;}
 .fab-menu.open .fab-menu__main svg{transform:rotate(90deg);}

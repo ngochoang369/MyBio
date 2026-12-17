@@ -53,9 +53,6 @@
 
   <header class="top-bar">
     <nav class="top-bar-inner glass-surface" aria-label="top bar">
-      <button class="icon-btn" id="sidebarToggle" aria-label="Menu">
-        <i class="bx bx-menu"></i>
-      </button>
       <button type="button" id="topQrBtn" class="icon-btn" aria-label="Mở mã QR và chia sẻ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"></path></svg></button>
       
       <div class="top-bar-title" id="topBarTitle">@devregish369</div>
@@ -226,8 +223,8 @@
     
     <div class="fab-menu" id="fabMenu">
       <div class="fab-menu__items">
-        <button class="fab-menu__item" data-action="add" aria-label="Thêm giao dịch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Thêm giao dịch</span>
+        <button class="fab-menu__item" data-action="discord" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          <span>Discord</span>
         </button>
         <button class="fab-menu__item" data-action="budget" aria-label="Ngân sách"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M5 9h11a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h11"/></svg>
           <span>Ngân sách</span>
@@ -244,88 +241,6 @@
       <a href="#" style="text-decoration: none;">Chính sách bảo mật | Điều khoản</a>
     </footer>
   </main>
-  
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-  
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar__header">
-      <div class="sidebar__logo">
-        <img class="sidebar-img" src="/public/img/icon-512.png" alt="sidebar-lg">
-      </div>
-      <h3>Quản lý chi tiêu</h3>
-      <button class="sidebar__close" id="sidebarClose">
-        <i class="bx bx-x"></i>
-      </button>
-    </div>
-    <nav class="sidebar__nav">
-      <a href="#" class="sidebar__item active"><i class="bx bx-home"></i>
-        <span>Trang chủ</span>
-      </a>
-      
-      <a href="javascript:void(0)" onclick="window.showTransactionsOverlay()" class="sidebar__item"><i class="bx bx-list-ul"></i>
-        <span>Giao dịch</span>
-      </a>
-      
-      <a href="/chart" class="sidebar__item"><i class="bx bx-line-chart"></i>
-        <span>Biểu đồ</span>
-      </a>
-      
-      <a href="/zyinh" class="sidebar__item"><i class="bx bx-chat"></i>
-        <span>Zyinh AI</span>
-      </a>
-      
-      <div class="sidebar_divider"></div>
-      <a href="/reward" class="sidebar__item"><i class="bx bx-task"></i>
-        <span>Nhiệm vụ hàng ngày</span>
-      </a>
-      
-      <a href="/savings" class="sidebar__item"><i class="bx bx-money"></i>
-        <span>Kế hoạch Tiết kiệm</span>
-      </a>
-      
-      <a href="/limits" class="sidebar__item"><i class="bx bx-alarm-exclamation"></i>
-        <span>Hạn mức & Cảnh báo</span>
-      </a>
-      
-      <a href="/calendar" class="sidebar__item"><i class="bx bx-calendar"></i>
-        <span>Lịch chi tiêu</span>
-      </a>
-      
-      <a href="/yearly" class="sidebar__item"><i class="bx bx-calendar"></i>
-        <span>Tổng kết năm</span>
-      </a>
-      
-      <div class="sidebar_divider"></div>
-      <a href="/privacy" class="sidebar__item"><i class="bx bx-shield-quarter"></i>
-      <span>Chính sách bảo mật</span>
-      </a>
-      
-      <a href="/terms" class="sidebar__item"><i class="bx bx-file"></i>
-        <span>Điều khoản sử dụng</span>
-      </a>
-      
-      <a href="javascript:void(0)" onclick="window.showShareOverlay()" class="sidebar__item">
-        <i class="bx bx-share"></i>
-        <span>Chia sẻ thu thập</span>
-      </a>
-      
-      <a href="javascript:void(0)" onclick="window.showVipOverlay()" class="sidebar__item">
-        <i class="bx bx-crown"></i><span>Nâng cấp VIP</span>
-      </a>
-      
-      <a href="/contact" class="sidebar__item"><i class="bx bx-envelope"></i>
-        <span>Liên hệ</span>
-      </a>
-      
-      <a href="/profile" class="sidebar__item"><i class="bx bx-user"></i>
-        <span>Cá nhân</span>
-      </a>
-      
-      <div class="sidebar__folder">
-        <button class="btn logout-btn btn-block" id="logoutBtn">Đăng xuất</button>
-      </div>
-    </nav>
-  </aside>
 
   <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
     <div class="modal-sheet glass-surface" id="shareModalSheet">

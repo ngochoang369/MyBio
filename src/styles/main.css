@@ -1,7 +1,6 @@
 @import url("/src/styles/base.css");
 @import url("/src/styles/component/overlay/overlay.css");
 @import url("/src/styles/layout/header.css");
-@import url("/src/styles/component/navigation.css");
 @import url("/src/styles/layout/fab.css");
 
 :root {
