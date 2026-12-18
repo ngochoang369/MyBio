@@ -5,7 +5,7 @@ const profile = {
   bio: "Nhà thiết kế sản phẩm & Lập trình viên Backend & Android. Đam mê tối giản và trải nghiệm người dùng mượt mà.",
   location: "TP. Hồ Chí Minh, Việt Nam",
   onlineStatus: "Đang trực tuyến",
-  profileUrl: "https://minhkhoi.design",
+  profileUrl: "https://regish.online/",
   footerText: "Bản quyền Ngọc Hoàng © 2022-2026. Mọi quyền được bảo lưu.",
 
   stats: [
