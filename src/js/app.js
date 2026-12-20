@@ -11,8 +11,8 @@ const profile = {
   stats: [
     { label: "Người theo dõi", value: "23.8K", trend: "+12%", icon: "users" },
     { label: "Lượt xem hồ sơ", value: "148.2K", trend: "+18%", icon: "eye" },
-    { label: "Tổng liên kết", value: "auto", trend: "Active", icon: "link" },
-    { label: "Trạng thái", value: "Online", trend: "24/7", icon: "activity" }
+    // { label: "Tổng liên kết", value: "auto", trend: "Active", icon: "link" },
+    // { label: "Trạng thái", value: "Online", trend: "24/7", icon: "activity" }
   ],
 
   music: {
@@ -26,7 +26,7 @@ const profile = {
 
   featured: [
     {
-      title: "No data",
+      title: "NohoAI",
       description: "Đang phát triển.",
       image: "/public/img/featured-glass.png",
       url: "#",
