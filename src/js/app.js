@@ -4,9 +4,9 @@ const profile = {
   avatar: "/public/img/noho.png",
   bio: "Thiết kế sản phẩm & Backend & Android. Đam mê tối giản và trải nghiệm người dùng mượt mà.",
   location: "TP. Hồ Chí Minh, Việt Nam",
-  onlineStatus: "Đang trực tuyến",
+  // onlineStatus: "Đang trực tuyến",
   profileUrl: "https://regish.online/",
-  footerText: "Bản quyền Ngọc Hoàng © 2022-2026. Mọi quyền được bảo lưu.",
+  footerText: "Copyright NgocHoang © 2022-2026. All rights reserved.",
 
   stats: [
     { label: "Người theo dõi", value: "23.8K", trend: "+12%", icon: "users" },
@@ -132,7 +132,7 @@ function renderProfile() {
   document.getElementById("topBarTitle").textContent = profile.username;
   document.getElementById("profileBio").textContent = profile.bio;
   document.getElementById("profileLocation").textContent = profile.location;
-  document.getElementById("profileOnlineText").textContent = profile.onlineStatus;
+  // document.getElementById("profileOnlineText").textContent = profile.onlineStatus;
   document.getElementById("footerText").textContent = profile.footerText;
   
   const avatarEl = document.getElementById("profileAvatar");
