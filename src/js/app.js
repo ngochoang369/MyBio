@@ -1,8 +1,8 @@
 const profile = {
   name: "Ngọc Hoàng",
   username: "@devregish369_",
-  avatar: "/public/img/avatar.png",
-  bio: "Nhà thiết kế sản phẩm & Lập trình viên Backend & Android. Đam mê tối giản và trải nghiệm người dùng mượt mà.",
+  avatar: "/public/img/noho.png",
+  bio: "Thiết kế sản phẩm & Backend & Android. Đam mê tối giản và trải nghiệm người dùng mượt mà.",
   location: "TP. Hồ Chí Minh, Việt Nam",
   onlineStatus: "Đang trực tuyến",
   profileUrl: "https://regish.online/",
