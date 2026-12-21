@@ -11,13 +11,10 @@ const profile = {
   profileUrl: "https://regish.online/",
 
   music: {
-    title: "Ambient Chill",
-    artist: "Ngọc Hoàng · Synth",
-    cover: "./public/img/music.jpg",
-    // Muốn phát file nhạc thật: bỏ file vào public/audio/ rồi điền đường dẫn,
-    // ví dụ "./public/audio/audio.mp3" (chỉ dùng nhạc bạn có bản quyền) và đổi title/artist.
-    // Để trống → trình phát dùng nhạc nền tổng hợp bằng Web Audio API.
-    audioSrc: ""
+    title: "YÊU BẰNG MẮT - ĐÌNH DŨNG | OFFICIAL MUSIC VIDEO",
+    artist: "@dinhdungofficial",
+    cover: "./public/img/yeubangmat.jpg",
+    audioSrc: "/public/audio/audio.mp3"
   }
 };
 
