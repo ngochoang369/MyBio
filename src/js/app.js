@@ -1,15 +1,8 @@
-/* ==========================================================================
-   MyBio — app.js
-   Nội dung (bio, liên kết, nổi bật) nằm trực tiếp trong index.html để bot
-   và bản xem trước link đọc được. File này chỉ lo phần tương tác.
-   ========================================================================== */
-
 const profile = {
   name: "Ngọc Hoàng",
   username: "@devregish369_",
   bio: "Thiết kế sản phẩm & Backend & Android. Đam mê tối giản và trải nghiệm người dùng mượt mà.",
   profileUrl: "https://regish.online/",
-
   music: {
     title: "YÊU BẰNG MẮT - ĐÌNH DŨNG | OFFICIAL MUSIC VIDEO",
     artist: "@dinhdungofficial",
