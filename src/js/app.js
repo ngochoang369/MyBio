@@ -557,6 +557,20 @@ async function triggerNativeShare() {
   await copyProfileUrl();
 }
 
+let qrPromise = null;
+function loadQr() {
+  if (typeof qrcode === "function") return Promise.resolve();
+  if (!qrPromise) {
+    qrPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+      s.onload = resolve;
+      s.onerror = () => { qrPromise = null; reject(new Error("QR load failed")); };
+      document.head.appendChild(s);
+    });
+  }
+  return qrPromise;
+}
 function drawStyledQrMatrix(canvas, text) {
   if (typeof qrcode !== "function") {
     console.warn("Thư viện qrcode-generator chưa được tải.");
