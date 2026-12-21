@@ -6,6 +6,7 @@
 @import url("/src/styles/component/cursor.css");
 
 :root {
+  --container-max: 640px;
   --bg: #F8F9FA;
   --bg-2: rgba(243, 243, 243, 0.5);
   --bg-3: #f5f5f5;
@@ -28,6 +29,7 @@
   --surface-2: #ECECEC;
   --toast: rgba(240, 240, 240, 0.5);
   
+  --text-tertiary: var(--text-secondary);
   --text-primary: #1d1d1f;
   --text-secondary: #86868b;
   --ink: #0f172a;
@@ -37,13 +39,11 @@
   --primary: #0f172a;
   --primary-ink: #ffffff;
   
-  --accent: #6366f1;
   --success: #16a34a;
   --danger: #dc2626;
   --warning: #d97706;
   
   --chart-card: #f1f5f9;
-  --text-primary: #000;
   
   --btn-glass: rgba(100, 100, 100, 0.25);
   --btn-glass-hover: rgba(100, 100, 100, 0.4);
@@ -59,10 +59,8 @@
   --shadow-glow: 0 12px 32px rgba(0, 122, 255, 0.18);
   --slider-track: rgba(0, 0, 0, 0.09);
   --modal-backdrop: rgba(0, 0, 0, 0.32);
-  --radius: 14px;
   --shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.18);
   --radius-s: 8px;
-  --radius-sm: 14px;
   --radius-md: 20px;
   --radius-lg: 24px;
   --radius-xl: 28px;
@@ -75,12 +73,10 @@
   --accent-soft: rgba(0, 122, 255, 0.12);
   --accent-gradient: linear-gradient(135deg, #007aff 0%, #2D40F8 100%);
   --accent-glow: rgba(59, 91, 219, 0.25);
-  --border: rgba(255, 255, 255, 0.08);
   --gold-bg: rgba(245, 159, 0, 0.12);
   --radius: 22px;
   --radius-sm: 8px;
-  --radius-pill: 100px;
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --radius-pill: 100px
   --transition: 0.2s ease;
   
   --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
@@ -123,11 +119,6 @@
   --primary-ink: #ffffff;
   --accent: #0a84ff;
   --accent-soft: rgba(10, 132, 255, 0.18);
-  --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
-  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.55);
-  --shadow-glow: 0 12px 36px rgba(10, 132, 255, 0.25);
   --slider-track: rgba(255, 255, 255, 0.14);
   --modal-backdrop: rgba(0, 0, 0, 0.6);
   
@@ -139,9 +130,6 @@
   --btn-primary: #6D70FF;
   --send-btn: #fff;
   --send-btn-disabled: rgba(255, 255, 255, 0.8);
-  
-  --shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.07);
 }
 
 html.theme-transition,html.theme-transition*,html.theme-transition*::before,html.theme-transition*::after{transition:background-color 0.25s ease,color 0.4s ease,border-color 0.4s ease,box-shadow 0.4s ease,fill 0.4s ease,stroke 0.4s ease !important}input,select,textarea{font:inherit;color:inherit}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background-color:var(--bg-page);margin:0;padding:0;min-height:100%;}
@@ -218,7 +206,7 @@ img{display:block;max-width:100%;}
   animation: floatBlob1 22s ease-in-out infinite alternate-reverse;
 }
 
-[data-theme="dark"].bg-blob{opacity:0.22;}
+[data-theme="dark"] .bg-blob{opacity:.22;}
 
 .bg-noise {
   position: absolute;

@@ -58,5 +58,5 @@
 
 /* Theme Icon Switch */
 .icon-moon{display:none;}
-[data-theme="dark"].icon-sun{display:none;}
-[data-theme="dark"].icon-moon{display:block;}
+[data-theme="dark"] .icon-sun{display:none;}
+[data-theme="dark"] .icon-moon{display:block;}
