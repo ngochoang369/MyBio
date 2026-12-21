@@ -1,0 +1,10 @@
+{
+  "name": "mybio",
+  "version": "1.0.0",
+  "description": "Trang BioLink cá nhân của Ngọc Hoàng",
+  "private": true,
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "license": "UNLICENSED"
+}
