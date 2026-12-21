@@ -933,6 +933,7 @@
   *, *::before, *::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;}
   .stagger-item,.reveal{opacity:1;transform:none;}
   .custom-cursor{display:none!important;}
+<<<<<<< HEAD
 }
 
 /* [hidden] luôn thắng display của component (tránh phần tử ẩn vẫn focus được) */
@@ -943,3 +944,6 @@
   .bg-blob { filter: blur(40px); }
   .blob-3 { display: none; }
 }
+=======
+}
+>>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c

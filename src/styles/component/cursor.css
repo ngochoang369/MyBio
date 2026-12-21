@@ -10,16 +10,23 @@
     left: 0;
     width: 26px;
     height: 26px;
+<<<<<<< HEAD
     margin: -13px 0 0 -13px;
+=======
+>>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
     border-radius: 50%;
     border: 1.5px solid rgba(0, 122, 255, 0.35);
     background: rgba(0, 122, 255, 0.05);
     pointer-events: none;
     z-index: 9998;
     opacity: 0;
+<<<<<<< HEAD
     /* vị trí dùng thuộc tính translate (không transition) → không gây layout */
     translate: var(--x, 0px) var(--y, 0px);
     transform: scale(1);
+=======
+    transform: translate(-50%, -50%) scale(1);
+>>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
     transition: transform 180ms var(--ease-ios), opacity 220ms ease, background-color 180ms ease, border-color 180ms ease;
   }
 
@@ -28,8 +35,16 @@
   }
 
   .custom-cursor.is-hovering {
+<<<<<<< HEAD
     transform: scale(1.55);
     background: rgba(0, 122, 255, 0.12);
     border-color: rgba(0, 122, 255, 0.65);
   }
 }
+=======
+    transform: translate(var(--x,0),var(--y,0)),translate(-50%,-50%),scale(var(--s,1));
+    background: rgba(0, 122, 255, 0.12);
+    border-color: rgba(0, 122, 255, 0.65);
+  }
+}
+>>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
