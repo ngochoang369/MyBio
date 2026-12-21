@@ -43,7 +43,7 @@ const profile = {
   links: [
     {
       title: "TikTok",
-      description: "Không có tiểu sử",
+      description: "",
       url: "https://www.tiktok.com/@regish.dev",
       icon: "tiktok",
       badge: "",
@@ -51,7 +51,7 @@ const profile = {
     },
     {
       title: "YouTube",
-      description: "Không có tiểu sử",
+      description: "",
       url: "https://youtube.com/@devregish",
       icon: "youtube",
       badge: "",
@@ -251,6 +251,9 @@ function initTheme() {
   const initialTheme = saved || (prefersDark ? "dark" : "light");
   
   function applyTheme(theme) {
+    const root = document.documentElement;
+    root.classList.add("theme-transition");
+    setTimeout(() => root.classList.remove("theme-transition"), 450);
     document.documentElement.setAttribute("data-theme", theme);
     toggleBtn.setAttribute("aria-pressed", String(theme === "dark"));
   }
@@ -485,13 +488,12 @@ function initMusicPlayer() {
   
   muteBtn.addEventListener("click", () => {
     isMuted = !isMuted;
+    if (!isMuted && savedVolume === 0) savedVolume = 0.75;
+    const v = isMuted ? 0 : savedVolume;
     muteBtn.classList.toggle("is-muted", isMuted);
-    const targetVol = isMuted ? 0 : (savedVolume || 0.75);
-    volumeSlider.value = Math.round(targetVol * 100);
-    if (audioEl) audioEl.volume = targetVol;
-    if (synthGain && synthCtx) {
-      synthGain.gain.setTargetAtTime(targetVol * 0.16, synthCtx.currentTime, 0.05);
-    }
+    volumeSlider.value = Math.round(v * 100);
+    if (audioEl) audioEl.volume = v;
+    if (synthGain && synthCtx) synthGain.gain.setTargetAtTime(v * 0.16, synthCtx.currentTime, 0.05);
   });
 }
 
@@ -526,16 +528,16 @@ async function copyProfileUrl() {
     showToast("Đã sao chép liên kết hồ sơ");
   } catch {
     const temp = document.createElement("textarea");
-    temp.value = urlToCopy;
-    temp.setAttribute("readonly", "");
-    temp.style.position = "fixed";
-    temp.style.opacity = "0";
-    document.body.appendChild(temp);
-    temp.select();
-    document.execCommand("copy");
-    document.body.removeChild(temp);
-    showToast("Đã sao chép liên kết hồ sơ");
+    temp.value = urlToCopy; temp.setAttribute("readonly", "");
+    temp.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(temp); temp.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    temp.remove();
+    showToast(ok ? "Đã sao chép liên kết hồ sơ" : "Không sao chép được, hãy copy thủ công");
+    return;
   }
+  showToast("Đã sao chép liên kết hồ sơ");
 }
 
 async function triggerNativeShare() {
@@ -728,7 +730,7 @@ function initParallaxAndCursor() {
         const y = window.scrollY;
         blobs.forEach((blob) => {
           const factor = Number(blob.dataset.parallax) || 0;
-          blob.style.transform = `translate3d(0, ${y * factor}px, 0)`;
+          blob.style.translate = `0 ${y * factor}px`;
         });
         ticking = false;
       });
@@ -743,8 +745,8 @@ function initParallaxAndCursor() {
     "mousemove",
     (e) => {
       cursor.classList.add("is-visible");
-      cursor.style.left = `${e.clientX}px`;
-      cursor.style.top = `${e.clientY}px`;
+      cursor.style.setProperty("--x", `${e.clientX}px`);
+      cursor.style.setProperty("--y", `${e.clientY}px`);
       const interactive = e.target.closest("a, button, input[type='range']");
       cursor.classList.toggle("is-hovering", Boolean(interactive));
     },
@@ -756,42 +758,12 @@ function initParallaxAndCursor() {
   });
 }
 
-(function() {
-  function initLoading() {
-    const loadingScreen = document.getElementById('loadingScreen');
-    const mainHeader = document.getElementById('mainHeader');
-    if (!loadingScreen) return;
-    
-    if (document.readyState === 'complete') {
-      setTimeout(() => {
-        loadingScreen.classList.add('hidden');
-      }, 1500);
-    } else {
-      window.addEventListener('load', () => {
-        setTimeout(() => {
-          loadingScreen.classList.add('hidden');
-        }, 1500);
-      });
-    }
-    
-    setTimeout(() => {
-      if (!loadingScreen.classList.contains('hidden')) {
-        loadingScreen.classList.add('hidden');
-      }
-    }, 2000);
-    
-    if (mainHeader) {
-      window.addEventListener('scroll', () => {
-        mainHeader.classList.toggle('shrink', window.scrollY > 50);
-      }, { passive: true });
-    }
-  }
-  
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLoading);
-  } else {
-    initLoading();
-  }
+(function () {
+  const el = document.getElementById('loadingScreen');
+  if (!el) return;
+  const hide = () => el.classList.add('hidden');
+  document.readyState === 'complete' ? hide() : window.addEventListener('load', hide, { once: true });
+  setTimeout(hide, 2000); // dự phòng
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
