@@ -648,7 +648,6 @@ function initShareModal() {
   
   const displayUrl = window.location.href.startsWith("http") ? window.location.href : profile.profileUrl;
   urlPreview.textContent = displayUrl;
-  drawStyledQrMatrix(qrCanvas, displayUrl);
   
   function openModal() {
     modal.hidden = false;
