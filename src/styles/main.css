@@ -1,19 +1,6 @@
-<<<<<<< HEAD
-
 :root {
   --container-max: 640px;
   --text-tertiary: var(--text-secondary);
-=======
-@import url("/src/styles/base.css");
-@import url("/src/styles/component/overlay/overlay.css");
-@import url("/src/styles/layout/header.css");
-@import url("/src/styles/utils.css");
-@import url("/src/styles/layout/fab.css");
-@import url("/src/styles/component/cursor.css");
-
-:root {
-  --container-max: 640px;
->>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
   --bg: #F8F9FA;
   --bg-2: rgba(243, 243, 243, 0.5);
   --bg-3: #f5f5f5;
@@ -36,14 +23,8 @@
   --surface-2: #ECECEC;
   --toast: rgba(240, 240, 240, 0.5);
   
-<<<<<<< HEAD
   --text-primary: #1d1d1f;
   --text-secondary: #6e6e73;
-=======
-  --text-tertiary: var(--text-secondary);
-  --text-primary: #1d1d1f;
-  --text-secondary: #86868b;
->>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
   --ink: #0f172a;
   --ink-2: #334155;
   --muted: #64748b;
@@ -88,11 +69,7 @@
   --gold-bg: rgba(245, 159, 0, 0.12);
   --radius: 22px;
   --radius-sm: 8px;
-<<<<<<< HEAD
   --radius-pill: 100px;
-=======
-  --radius-pill: 100px
->>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
   --transition: 0.2s ease;
   
   --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
@@ -135,14 +112,11 @@
   --primary-ink: #ffffff;
   --accent: #0a84ff;
   --accent-soft: rgba(10, 132, 255, 0.18);
-<<<<<<< HEAD
   --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
   --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
   --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.55);
   --shadow-glow: 0 12px 36px rgba(10, 132, 255, 0.25);
-=======
->>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
   --slider-track: rgba(255, 255, 255, 0.14);
   --modal-backdrop: rgba(0, 0, 0, 0.6);
   
@@ -154,7 +128,6 @@
   --btn-primary: #6D70FF;
   --send-btn: #fff;
   --send-btn-disabled: rgba(255, 255, 255, 0.8);
-<<<<<<< HEAD
   
 }
 
@@ -162,15 +135,6 @@ html.theme-transition,html.theme-transition*,html.theme-transition*::before,html
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;background-color:var(--bg-page);color:var(--text-primary);line-height:1.5;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background-color var(--dur-med) var(--ease-ios),color var(--dur-med) var(--ease-ios);padding-bottom:max(36px,env(safe-area-inset-bottom));}a{color:inherit;text-decoration:none;}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 img{display:block;max-width:100%;}
-=======
-}
-
-html.theme-transition,html.theme-transition*,html.theme-transition*::before,html.theme-transition*::after{transition:background-color 0.25s ease,color 0.4s ease,border-color 0.4s ease,box-shadow 0.4s ease,fill 0.4s ease,stroke 0.4s ease !important}input,select,textarea{font:inherit;color:inherit}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background-color:var(--bg-page);margin:0;padding:0;min-height:100%;}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;background-color:var(--bg-page);color:var(--text-primary);line-height:1.5;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition: background-color var(--dur-med) var(--ease-ios), color var(--dur-med) var(--ease-ios);padding-bottom:max(36px,env(safe-area-inset-bottom));}a{color:inherit;text-decoration:none;}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-img{display:block;max-width:100%;}
-[hidden]{display:none!important}
->>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
 
 /*ambient bg*/
 .ambient-bg {
@@ -241,24 +205,11 @@ img{display:block;max-width:100%;}
   animation: floatBlob1 22s ease-in-out infinite alternate-reverse;
 }
 
-<<<<<<< HEAD
 [data-theme="dark"] .bg-blob{opacity:0.22;}
-=======
-[data-theme="dark"] .bg-blob{opacity:.22;}
->>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
 
 .bg-noise {
   position: absolute;
   inset: 0;
   opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-<<<<<<< HEAD
-=======
-}
-
-/* @media */
-@media (max-width:640px){
-  .bg-blob{filter:blur(40px);}
-  .blob-3{display:none;}
->>>>>>> fb5a367740a2934ca08fa78ad44b64a5e74e708c
 }
