@@ -1,11 +1,6 @@
-import '@/styles/base.css';
-import '@/styles/main.css';
-import '@/styles/component/overlay/overlay.css';
-import '@/styles/layout/header.css';
-import '@/styles/utils.css';
-import '@/styles/layout/fab.css';
-import '@/styles/component/cursor.css';
-import '@/styles/layout/loader.css';
+import FabMenu from '@/components/FabMenu';
+import SocialIcon from '@/components/SocialIcon';
+import { SOCIAL_LINKS } from '@/lib/socials';
 import BioRuntime from '@/components/BioRuntime';
 
 export default function Home() {
@@ -101,8 +96,11 @@ export default function Home() {
 
       {/* Quick Social Icon Bar */}
       <div id="quickSocials" className="quick-socials stagger-item" aria-label="Liên kết nhanh mạng xã hội">
-        <a className="quick-social-btn ripple-target" href="https://tiktok.com/@regish.dev" title="TikTok" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.96a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.71a8.26 8.26 0 0 0 4.76 1.5V6.79a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-        <a className="quick-social-btn ripple-target" href="https://youtube.com/@devregish" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg></a>
+        {SOCIAL_LINKS.filter((s) => s.quick).map((s) => (
+          <a key={s.id} className="quick-social-btn ripple-target" href={s.url} title={s.name} aria-label={s.name} target="_blank" rel="noopener noreferrer">
+            <SocialIcon id={s.id} />
+          </a>
+        ))}
       </div>
 
       {/* Quick Action Pill Buttons */}
@@ -211,67 +209,27 @@ export default function Home() {
         <span className="section-subtitle" id="linksCountLabel">3 kênh</span>
       </div>
       <div id="linksList" className="links-list" role="list">
-        <a className="link-item ripple-target" role="listitem" href="https://www.tiktok.com/@regish.dev" target="_blank" rel="noopener noreferrer">
-          <span className="link-icon-box" style={{background:"linear-gradient(135deg, #111111, #2E2E32)"}} aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.96a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.71a8.26 8.26 0 0 0 4.76 1.5V6.79a4.85 4.85 0 0 1-1-.1z"/></svg>
-          </span>
-          <span className="link-content">
-            <span className="link-title-row">
-              <span className="link-title">TikTok</span>
+        {SOCIAL_LINKS.map((s) => (
+          <a key={s.id} className="link-item ripple-target" role="listitem" href={s.url} target="_blank" rel="noopener noreferrer">
+            <span className="link-icon-box" style={{ background: s.gradient }} aria-hidden="true">
+              <SocialIcon id={s.id} />
             </span>
-            <span className="link-desc">@devregish</span>
-          </span>
-          <span className="link-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </a>
-        <a className="link-item ripple-target" role="listitem" href="https://youtube.com/@devregish" target="_blank" rel="noopener noreferrer">
-          <span className="link-icon-box" style={{background:"linear-gradient(135deg, #FF0000, #FF4D4D)"}} aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
-          </span>
-          <span className="link-content">
-            <span className="link-title-row">
-              <span className="link-title">YouTube</span>
+            <span className="link-content">
+              <span className="link-title-row">
+                <span className="link-title">{s.name}</span>
+              </span>
+              <span className="link-desc">{s.handle}</span>
             </span>
-            <span className="link-desc">@devregish</span>
-          </span>
-          <span className="link-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </a>
-        <a className="link-item ripple-target" role="listitem" href="https://discord.gg/hR6nAkBKyt" target="_blank" rel="noopener noreferrer">
-          <span className="link-icon-box" style={{background:"linear-gradient(135deg, #007aff 0%, #2D40F8 100%)"}} aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          </span>
-          <span className="link-content">
-            <span className="link-title-row">
-              <span className="link-title">Discord</span>
+            <span className="link-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
             </span>
-            <span className="link-desc">RegisH Studio</span>
-          </span>
-          <span className="link-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </a>
+          </a>
+        ))}
       </div>
     </section>
     
-    <div className="fab">
-      <div className="fab-menu fab-socials" id="fabMenu">
-        <div className="fab-menu__items">
-          <button className="fab-menu__item" data-action="discord" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-            <span>Discord</span>
-          </button>
-          <button className="fab-menu__item" data-action="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.96a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.71a8.26 8.26 0 0 0 4.76 1.5V6.79a4.85 4.85 0 0 1-1-.1z"/></svg>
-            <span>Tik Tok</span>
-          </button>
-          <button className="fab-menu__item" data-action="contact" aria-label="Hỗ trợ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span>Hỗ trợ</span>
-          </button>
-        </div>
-        <button className="fab-menu__main" id="fabMainBtn" aria-label="Mở menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-      </div>
-      <div className="fab-menu fab-noho">
-        <a href="/agents" className="fab-menu__main" id="fabTopBtn">
-          <img src="/img/rbg-noho.webp" alt="" width="52" height="52" />
-        </a>
-      </div>
-    </div>
-    
+    <FabMenu />
+
     <footer className="app-footer reveal">
       <p id="footerText">Copyright NgocHoang © 2022-2026. All rights reserved.</p>
     </footer>
