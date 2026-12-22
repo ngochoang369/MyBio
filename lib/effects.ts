@@ -1,10 +1,9 @@
-import { L, onCleanup } from './dom';
 const $ = (id: string): any => document.getElementById(id);
 
 /* ---------- Hiệu ứng ---------- */
 
 export function initRippleEffect() {
-  L(document).addEventListener("pointerdown", (e) => {
+  document.addEventListener("pointerdown", (e) => {
     const target = (e.target as any).closest(".ripple-target");
     if (!target) return;
 
@@ -18,7 +17,7 @@ export function initRippleEffect() {
     ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
 
     target.appendChild(ripple);
-    L(ripple).addEventListener("animationend", () => ripple.remove(), { once: true });
+    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
   });
 }
 
@@ -42,7 +41,6 @@ export function initScrollReveal() {
   );
 
   reveals.forEach((el) => observer.observe(el));
-  onCleanup(() => observer.disconnect());
 }
 
 export function initParallaxAndCursor() {
@@ -52,7 +50,7 @@ export function initParallaxAndCursor() {
   // Dùng thuộc tính `translate` riêng để cộng dồn với `transform` của CSS animation
   const blobs = document.querySelectorAll<HTMLElement>("[data-parallax]");
   let ticking = false;
-  L(window).addEventListener(
+  window.addEventListener(
     "scroll",
     () => {
       if (ticking) return;
@@ -77,7 +75,7 @@ export function initParallaxAndCursor() {
   let hovering = false;
   let cursorTicking = false;
 
-  L(window).addEventListener(
+  window.addEventListener(
     "mousemove",
     (e) => {
       cx = e.clientX;
@@ -96,7 +94,7 @@ export function initParallaxAndCursor() {
     { passive: true }
   );
 
-  L(document).addEventListener("mouseleave", () => {
+  document.addEventListener("mouseleave", () => {
     cursor.classList.remove("is-visible");
   });
 }
@@ -108,7 +106,7 @@ export function initLoader() {
   if (!el) return;
   const hide = () => el.classList.add("hidden");
   if (document.readyState === "complete") hide();
-  else L(window).addEventListener("load", hide, { once: true });
+  else window.addEventListener("load", hide, { once: true });
   setTimeout(hide, 2000); // dự phòng nếu tài nguyên tải chậm
 }
 

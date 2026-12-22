@@ -1,4 +1,3 @@
-import { L, onCleanup } from './dom';
 import { profile, formatTime, safeStorageGet, safeStorageSet, nextFrame, getShareUrl } from './utils';
 const $ = (id: string): any => document.getElementById(id);
 
@@ -188,20 +187,20 @@ export function initShareModal() {
     if (lastFocus) lastFocus.focus();
   }
 
-  L(openBtn).addEventListener("click", openModal);
-  L(topQrBtn).addEventListener("click", openModal);
-  L(topShareBtn).addEventListener("click", triggerNativeShare);
-  L(closeBtn).addEventListener("click", closeModal);
-  L($("copyLinkBtn")).addEventListener("click", copyProfileUrl);
-  L(modalCopyBtn).addEventListener("click", copyProfileUrl);
-  L(modalNativeShareBtn).addEventListener("click", triggerNativeShare);
+  openBtn.addEventListener("click", openModal);
+  topQrBtn.addEventListener("click", openModal);
+  topShareBtn.addEventListener("click", triggerNativeShare);
+  closeBtn.addEventListener("click", closeModal);
+  $("copyLinkBtn").addEventListener("click", copyProfileUrl);
+  modalCopyBtn.addEventListener("click", copyProfileUrl);
+  modalNativeShareBtn.addEventListener("click", triggerNativeShare);
 
-  L(modal).addEventListener("click", (e) => {
+  modal.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
   });
 
   // Giữ focus trong modal khi bấm Tab
-  L(modal).addEventListener("keydown", (e) => {
+  modal.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
     const items = [...modal.querySelectorAll("button, [href], input")].filter((x: any) => !x.disabled);
     if (!items.length) return;
@@ -216,7 +215,7 @@ export function initShareModal() {
     }
   });
 
-  L(document).addEventListener("keydown", (e) => {
+  document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
   });
 }
