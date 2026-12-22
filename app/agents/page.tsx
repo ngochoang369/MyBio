@@ -10,7 +10,7 @@ export default function Agents() {
     <img src="/img/rbg-noho.webp" alt="Agents" />
     <h1>Coming soon</h1>
     <p>NoHo AI sắp ra mắt!</p>
-    <a href="/">Quay lại</a>
+    <a style="display:none" href="/">Quay lại</a>
   </main>
 
     </>
