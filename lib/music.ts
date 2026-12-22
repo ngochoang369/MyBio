@@ -1,3 +1,4 @@
+import { L, onCleanup } from './dom';
 import { profile, formatTime, safeStorageGet, safeStorageSet, nextFrame, getShareUrl } from './utils';
 const $ = (id: string): any => document.getElementById(id);
 
@@ -68,24 +69,24 @@ export function initMusicPlayer() {
     audioEl.preload = "metadata";
     audioEl.volume = savedVolume;
 
-    audioEl.addEventListener("loadedmetadata", () => {
+    L(audioEl).addEventListener("loadedmetadata", () => {
       durationEl.textContent = formatTime(audioEl.duration);
       modeTag.textContent = "Hi-Fi Audio";
     });
 
-    audioEl.addEventListener("timeupdate", () => {
+    L(audioEl).addEventListener("timeupdate", () => {
       if (!audioEl.duration || seeking) return;
       progressSlider.value = (audioEl.currentTime / audioEl.duration) * 100;
       currentTimeEl.textContent = formatTime(audioEl.currentTime);
     });
 
-    audioEl.addEventListener("ended", () => {
+    L(audioEl).addEventListener("ended", () => {
       setPlayingUi(false);
       progressSlider.value = 0;
       currentTimeEl.textContent = "0:00";
     });
 
-    audioEl.addEventListener("error", () => {
+    L(audioEl).addEventListener("error", () => {
       useSynthFallback = true;
       durationEl.textContent = formatTime(SYNTH_DURATION);
       modeTag.textContent = "Ambient Synth";
@@ -184,30 +185,30 @@ export function initMusicPlayer() {
     }
   }
 
-  playBtn.addEventListener("click", togglePlayPause);
+  L(playBtn).addEventListener("click", togglePlayPause);
 
   if (pillPlayBtn) {
-    pillPlayBtn.addEventListener("click", (e) => {
+    L(pillPlayBtn).addEventListener("click", (e) => {
       e.stopPropagation();
       togglePlayPause();
     });
   }
 
   if (dynamicPill) {
-    dynamicPill.addEventListener("click", () => {
+    L(dynamicPill).addEventListener("click", () => {
       playerCard.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
 
   // Không để timeupdate/đồng hồ synth ghi đè khi người dùng đang kéo thanh tiến độ
   ["pointerdown", "touchstart"].forEach((ev) =>
-    progressSlider.addEventListener(ev, () => (seeking = true), { passive: true })
+    L(progressSlider).addEventListener(ev, () => (seeking = true), { passive: true })
   );
   ["pointerup", "pointercancel", "touchend", "change"].forEach((ev) =>
-    progressSlider.addEventListener(ev, () => (seeking = false))
+    L(progressSlider).addEventListener(ev, () => (seeking = false))
   );
 
-  progressSlider.addEventListener("input", (e) => {
+  L(progressSlider).addEventListener("input", (e) => {
     const pct = Number((e.target as any).value) / 100;
     if (!useSynthFallback && audioEl && audioEl.duration) {
       audioEl.currentTime = pct * audioEl.duration;
@@ -217,7 +218,7 @@ export function initMusicPlayer() {
     }
   });
 
-  volumeSlider.addEventListener("input", (e) => {
+  L(volumeSlider).addEventListener("input", (e) => {
     savedVolume = Number((e.target as any).value) / 100;
     isMuted = savedVolume === 0;
     muteBtn.classList.toggle("is-muted", isMuted);
@@ -227,7 +228,7 @@ export function initMusicPlayer() {
     }
   });
 
-  muteBtn.addEventListener("click", () => {
+  L(muteBtn).addEventListener("click", () => {
     isMuted = !isMuted;
     if (!isMuted && savedVolume === 0) savedVolume = 0.75;
     const v = isMuted ? 0 : savedVolume;
@@ -238,5 +239,11 @@ export function initMusicPlayer() {
       synthGain.gain.setTargetAtTime(v * 0.16, synthCtx.currentTime, 0.05);
     }
   });
-}
 
+  onCleanup(() => {
+    if (audioEl) audioEl.pause();
+    clearInterval(synthChordTimer);
+    clearInterval(synthTimer);
+    if (synthCtx) synthCtx.close();
+  });
+}

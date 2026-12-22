@@ -1,3 +1,4 @@
+import { L, onCleanup } from './dom';
 import { profile, formatTime, safeStorageGet, safeStorageSet, nextFrame, getShareUrl } from './utils';
 import { showToast } from './share';
 const $ = (id: string): any => document.getElementById(id);
@@ -22,7 +23,7 @@ export function initTheme() {
 
   applyTheme(initialTheme);
 
-  toggleBtn.addEventListener("click", () => {
+  L(toggleBtn).addEventListener("click", () => {
     const root = document.documentElement;
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.classList.add("theme-transition");
