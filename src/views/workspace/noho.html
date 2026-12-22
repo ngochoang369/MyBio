@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NoHo AI Power By NgocHoang</title>
+  <link rel="icon" type="image/png" href="/assets/img/Logo(512x512).jpg">
+  <script>try{var t=JSON.parse(localStorage.getItem("noho_ai_data_v1")).settings.theme;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/page/noho.css">
+  <link rel="stylesheet" href="/src/styles/component/markdown.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#a66bff"/></linearGradient></defs></svg>
+  <div id="app">
+    <div id="scrim"></div>
+    <aside id="sidebar">
+      <div class="sb-top">
+        <button id="sbCollapse" class="icon-btn" aria-label="Collapse sidebar"></button>
+        <span class="brand"><img src="assets/images/logo.svg" alt="" width="24" height="24">NoHo AI</span>
+      </div>
+      <button id="newChat" class="new-chat">New chat</button>
+      <div class="search"><span class="s-ico"></span><input id="searchInput" type="search" placeholder="Search chats" autocomplete="off" aria-label="Search chats"></div>
+      <nav id="chatList" aria-label="Chat history"></nav>
+      <div class="sb-foot">
+        <button id="openSettings" class="side-btn">Settings</button>
+        <div class="acc" title="Your account">N</div>
+      </div>
+    </aside>
+    <main id="main">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn only-mobile" aria-label="Open menu"></button>
+        <button id="expandBtn" class="icon-btn only-collapsed" aria-label="Open sidebar"></button>
+        <div id="chatTitle">NoHo AI</div>
+        <button id="modelChip" class="chip" title="Change model"></button>
+      </header>
+      <div id="scroll">
+        <section id="welcome">
+          <h1>NoHo AI</h1>
+          <p class="hello">Hello! How can I help you today?</p>
+          <p class="tag">Your AI. Your Ideas. Your World.</p>
+          <div class="suggests">
+            <button class="suggest" data-prompt="Help me write something">Help me write something</button>
+            <button class="suggest" data-prompt="Explain a complex topic in simple terms">Explain a complex topic</button>
+            <button class="suggest" data-prompt="Generate some code">Generate some code</button>
+            <button class="suggest" data-prompt="Brainstorm new ideas with me">Brainstorm new ideas</button>
+          </div>
+        </section>
+        <div id="messages" hidden></div>
+      </div>
+      <footer class="composer-wrap">
+        <div class="composer">
+          <div id="previews" hidden></div>
+          <textarea id="input" rows="1" placeholder="Ask NoHo AI" aria-label="Message"></textarea>
+          <div class="c-row">
+            <button id="attachBtn" class="icon-btn" aria-label="Attach files"></button>
+            <input type="file" id="fileInput" multiple hidden accept="image/*,application/pdf,text/*,.md,.csv,.json,.js,.ts,.py,.html,.css,.xml,.yml,.yaml,.java,.c,.cpp,.go,.rs,.php,.sql">
+            <span class="spacer"></span>
+            <button id="send" class="send-btn" aria-label="Send message" disabled></button>
+          </div>
+        </div>
+        <p class="disclaimer">NoHo AI can make mistakes. Check important information.</p>
+      </footer>
+    </main>
+  </div>
+  <div id="dropHint"><div>Drop files to attach</div></div>
+  <div id="modalRoot"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
