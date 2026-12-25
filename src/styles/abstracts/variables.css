@@ -1,5 +1,6 @@
 @import url('/src/styles/abstracts/theme.css');
 @import url('/src/styles/abstracts/colors.css');
+@import url('/src/styles/base/typography.css');
 :root {
   --font-lokChar: "losevkaCharon", system-ui, sans-serif;
   --font-serif: "Lora", Georgia, serif;
