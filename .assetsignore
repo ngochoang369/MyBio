@@ -1,0 +1,10 @@
+node_modules
+.git
+.gitignore
+.wrangler
+wrangler.jsonc
+package.json
+package-lock.json
+vite.config.js
+README.md
+.DS_Store
