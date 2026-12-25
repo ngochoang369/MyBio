@@ -1,0 +1,81 @@
+@import url('./abstracts/variables.css');
+@import url('./base/reset.css');
+@import url('./base.css');
+
+/*ambient bg*/
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-radial-glow {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 125vw);
+  height: 520px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 122, 255, 0.11) 0%,
+    rgba(90, 200, 250, 0.08) 42%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  filter: blur(28px);
+}
+
+[data-theme="dark"] .bg-radial-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 132, 255, 0.2) 0%,
+    rgba(90, 200, 250, 0.08) 45%,
+    rgba(10, 10, 12, 0) 75%
+  );
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.blob-1 {
+  width: 320px;
+  height: 320px;
+  top: 6%;
+  left: -90px;
+  background: radial-gradient(circle, rgba(162, 210, 255, 0.55), rgba(215, 238, 255, 0));
+  animation: floatBlob1 16s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+  width: 300px;
+  height: 300px;
+  top: 38%;
+  right: -100px;
+  background: radial-gradient(circle, rgba(189, 224, 254, 0.5), rgba(235, 244, 255, 0));
+  animation: floatBlob2 19s ease-in-out infinite alternate;
+}
+
+.blob-3 {
+  width: 280px;
+  height: 280px;
+  bottom: 4%;
+  left: 15%;
+  background: radial-gradient(circle, rgba(199, 210, 254, 0.42), rgba(255, 255, 255, 0));
+  animation: floatBlob1 22s ease-in-out infinite alternate-reverse;
+}
+
+[data-theme="dark"] .bg-blob{opacity:0.22;}
+
+.bg-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

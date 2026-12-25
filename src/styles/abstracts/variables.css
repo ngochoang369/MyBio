@@ -1,0 +1,210 @@
+@import url('/src/styles/abstracts/theme.css');
+@import url('/src/styles/abstracts/colors.css');
+:root {
+  --font-lokChar: "losevkaCharon", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+
+  
+  /*ui*/
+  --bg: rgb(20,20,19);
+  --bg-2: rgba(243, 243, 243, 0.5);
+  --bg-3: #f5f5f5;
+  --bg-primary: rgba(0, 0, 0, 0.1);
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  --bg-page: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-strong: rgba(255, 255, 255, 0.86);
+  --Seashell: rgb(250, 249, 245);
+  
+  --online-green: #34c759;
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-glass: rgba(255, 255, 255, 0.65);
+  --border-color: rgb(250, 249, 245, 0.3);
+  --border-primary: #222;
+  --border-divider: rgba(0, 0, 0, 0.08);
+  --border: rgba(0, 0, 0, 0.2);
+  
+  --surface: #F0F0F0;
+  --surface-2: #ECECEC;
+  --toast: rgba(240, 240, 240, 0.5);
+  
+  --text-tertiary: var(--text-secondary);
+  --text-eerie: #141413;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --muted: #64748b;
+  --line: #FAF9F5;
+  --line-2: #BBBBBB;
+  --primary: #0f172a;
+  
+  --ivory: #faf9f5;
+  --ivory-2: #f0eee6;
+  --ink: #141413;
+  --ink-2: #1a1918;
+  --gray-700: #3d3d3a;
+  --gray-600: #5e5d59;
+  --gray-500: #87867f;
+  --gray-300: #d1cfc5;
+  --gray-200: #e8e6dc;
+  --clay: #d97757;
+  --clay-hover: #c6613f;
+  --clay-soft: #ebc9b7;
+  --peach: #ebc9b7;
+  --heather: #cbcadb;
+  --plum: #827dbd;
+  --cactus: #bcd1ca;
+  --mineral: #629987;
+  --sky: #6a9bcc;
+  --white: #ffffff;
+  
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  
+  --chart-card: #f1f5f9;
+  
+  --btn-glass: rgba(100, 100, 100, 0.25);
+  --btn-glass-hover: rgba(100, 100, 100, 0.4);
+  --btn-active: rgba(100, 100, 100, 0.16);
+  --send-btn: #000;
+  --send-btn-disabled: rgba(0, 0, 0, 0.8);
+  
+  --button-primary: linear-gradient(to right, #7c3aed, #3b82f6);
+  
+  /*shadow*/
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.05), 0 10px 28px rgba(20, 20, 19, 0.08);
+  --shadow-lift: 0 2px 4px rgba(20, 20, 19, 0.06), 0 18px 44px rgba(20, 20, 19, 0.14);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.1), 0 4px 16px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 12px 32px rgba(0, 122, 255, 0.18);
+  --slider-track: rgba(0, 0, 0, 0.09);
+  --modal-backdrop: rgba(0, 0, 0, 0.32);
+  --shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.18);
+  --radius-s: 8px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  
+  --safe-top: env(safe-area-inset-top, 0);
+  --safe-bottom: env(safe-area-inset-bottom, 0);
+  --bnav-h: 64px;
+  
+  --accent: #007aff;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --accent-gradient: linear-gradient(135deg, #007aff 0%, #2D40F8 100%);
+  --accent-glow: rgba(59, 91, 219, 0.25);
+  --gold-bg: rgba(245, 159, 0, 0.12);
+  --radius: 22px;
+  --radius-sm: 8px;
+  --radius-pill: 100px;
+  --transition: 0.2s ease;
+  
+  /* animation */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-nav: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 240ms;
+  --dur-med: 320ms;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0a0a0c;
+  --bg-elevated: #16161a;
+  --bg-glass: rgba(28, 28, 34, 0.72);
+  --bg-glass-strong: rgba(30, 30, 36, 0.88);
+  --bg: #121318;
+  --bg-2: rgba(11, 18, 32, 0.3);
+  --bg-3: #121212;
+  --bg-primary: rgba(255, 255, 255, 0.1);
+  
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  
+  --border-color: #327D85;
+  --border-primary: #fff;
+  --border-divider: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.2);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(255, 255, 255, 0.12);
+  
+  --surface: #111a2e;
+  --surface-2: #1a253b;
+  
+  --toast: rgba(11, 18, 32, 0.5);
+  
+  --text-primary: #f5f5f7;
+  --text-secondary: #98989f;
+  --ink: #e2e8f0;
+  --ink-2: #cbd5e1;
+  --muted: #94a3b8;
+  --line: #1f2a44;
+  --primary: #6366f1;
+  --primary-ink: #ffffff;
+  --accent: #0a84ff;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 12px 36px rgba(10, 132, 255, 0.25);
+  --slider-track: rgba(255, 255, 255, 0.14);
+  --modal-backdrop: rgba(0, 0, 0, 0.6);
+  
+  --chart-card: #0d1526;
+  
+  --btn-glass: rgba(255, 255, 255, 0.1);
+  --btn-glass-hover: rgba(255, 255, 255, 0.4);
+  --btn-active: rgba(241, 241, 241, 0.1);
+  --btn-primary: #6D70FF;
+  --send-btn: #fff;
+  --send-btn-disabled: rgba(255, 255, 255, 0.8);
+}
+
+:root {
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1;
+  --line-height-tighter: 1.1;
+  --line-height-snug: 1.2;
+  --line-height-normal: 1.3;
+  --line-height-relaxed: 1.5;
+  --line-height-loose: 1.6;
+  --line-height-looser: 1.7;
+  --display-1: clamp(2.625rem, 2.625rem + 30*(100vw - 20rem)/1120, 4.5rem);
+  --display-1-line-height: var(--line-height-tighter);
+  --display-2: clamp(2.25rem, 2.25rem + 28*(100vw - 20rem)/1120, 4rem);
+  --display-2-line-height: var(--line-height-tighter);
+  --headline-1: clamp(2.125rem, 2.125rem + 18*(100vw - 20rem)/1120, 3.25rem);
+  --headline-1-line-height: var(--line-height-snug);
+  --headline-2: clamp(1.875rem, 1.875rem + 14*(100vw - 20rem)/1120, 2.75rem);
+  --headline-2-line-height: var(--line-height-snug);
+  --headline-3: clamp(1.75rem, 1.75rem + 8*(100vw - 20rem)/1120, 2.25rem);
+  --headline-3-line-height: var(--line-height-normal);
+  --headline-4: clamp(1.4375rem, 1.4375rem + 9*(100vw - 20rem)/1120, 2rem);
+  --headline-4-line-height: var(--line-height-tighter);
+  --headline-5: clamp(1.25rem, 1.25rem + 5*(100vw - 20rem)/1120, 1.5625rem);
+  --headline-5-line-height: var(--line-height-snug);
+  --headline-6: clamp(1rem, 1rem + 3*(100vw - 20rem)/1120, 1.1875rem);
+  --headline-6-line-height: var(--line-height-snug);
+  --body-large-1: clamp(1.375rem, 1.375rem + 2*(100vw - 20rem)/1120, 1.5rem);
+  --body-large-1-line-height: var(--line-height-loose);
+  --body-large-2: clamp(1.25rem, 1.25rem + 3*(100vw - 20rem)/1120, 1.4375rem);
+  --body-large-2-line-height: var(--line-height-relaxed);
+  --body-1: clamp(1.1875rem, 1.1875rem + 1*(100vw - 20rem)/1120, 1.25rem);
+  --body-1-line-height: var(--line-height-loose);
+  --body-article: 1.125rem;
+  --body-2: 1.0625rem;
+  --body-2-line-height: var(--line-height-loose);
+  --body-3: .9375rem;
+  --body-3-line-height: var(--line-height-loose);
+  --caption: .75rem;
+  --caption-line-height: var(--line-height-loose);
+  --micro: .625rem;
+  --micro-line-height: var(--line-height-loose)
+}

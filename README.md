@@ -1,29 +1,137 @@
-# MyBio
-
-Trang BioLink cá nhân (HTML + CSS + JS thuần, không cần build).
-
-## Chạy thử
-
-    npx serve .
-
-Rồi mở địa chỉ hiển thị trong terminal (thường là http://localhost:3000).
-
-## Cấu trúc
-
-    index.html                 Trang chính (nội dung bio, liên kết, nổi bật viết thẳng trong HTML)
-    404.html                   Trang lỗi 404
-    src/js/theme-init.js       Áp theme sớm, tránh chớp sai màu
-    src/js/app.js              Theme, trình phát nhạc, chia sẻ/QR, hiệu ứng
-    src/js/component/          Menu FAB
-    src/js/vendor/             qrcode-generator 1.4.4 (MIT) — tự host
-    src/styles/                CSS
-    public/img/                Ảnh (WebP/JPG đã nén)
-    public/audio/              Đặt file nhạc vào đây nếu muốn (xem profile.music.audioSrc trong app.js)
-
-## Tuỳ chỉnh nhanh
-
-- **Thêm/sửa liên kết:** chỉnh các thẻ `<a class="link-item">` trong `index.html`.
-- **Đổi link nút FAB (Discord/TikTok/Hỗ trợ):** biến `ACTIONS` trong `src/js/component/navigation.js`.
-- **Đổi domain:** sửa `canonical`, `og:url`, `og:image` trong `index.html` và `profileUrl` trong `app.js`.
-- **Nhạc thật:** bỏ file vào `public/audio/`, điền `audioSrc` (và đổi title/artist) trong `app.js`. Chỉ dùng nhạc bạn có bản quyền.
-- **Bảo mật:** `index.html` có Content-Security-Policy dạng thẻ meta. Nếu thêm font/ảnh/script từ domain khác, hãy bổ sung domain đó vào CSP. Tốt hơn nữa là đặt CSP bằng HTTP header ở hosting.
+noho/
+│
+├── apps/
+│   │
+│   ├── web/                              # Website NoHo
+│   │   ├── public/
+│   │   │   └── manifest.json
+│   │   │
+│   │   ├── src/
+│   │   │   ├── assets/
+│   │   │   │   ├── audio/
+│   │   │   │   │   └── .gitkeep
+│   │   │   │   │
+│   │   │   │   ├── fonts/
+│   │   │   │   │   ├── IosevkaCharon-Bold.ttf
+│   │   │   │   │   └── IosevkaCharon-Regular.ttf
+│   │   │   │   │
+│   │   │   │   ├── icons/
+│   │   │   │   │   └── socials/
+│   │   │   │   │       ├── threads.svg
+│   │   │   │   │       └── x.svg
+│   │   │   │   │
+│   │   │   │   └── images/
+│   │   │   │       ├── apple-touch-icon.png
+│   │   │   │       ├── featured-glass.webp
+│   │   │   │       ├── nh-icon.png
+│   │   │   │       ├── noho_icon.webp
+│   │   │   │       ├── noho_nobg.webp
+│   │   │   │       ├── og.jpg
+│   │   │   │       └── yeubangmat.jpg
+│   │   │   │
+│   │   │   ├── js/
+│   │   │   │   ├── app.js
+│   │   │   │   └── components/
+│   │   │   │       └── nav.js
+│   │   │   │
+│   │   │   └── styles/
+│   │   │       ├── abstracts/
+│   │   │       │   ├── colors.css
+│   │   │       │   ├── theme.css
+│   │   │       │   └── variables.css
+│   │   │       │
+│   │   │       ├── base/
+│   │   │       │   ├── reset.css
+│   │   │       │   └── typography.css
+│   │   │       │
+│   │   │       ├── components/
+│   │   │       │   ├── button.css
+│   │   │       │   ├── modals.css
+│   │   │       │   └── nav.css
+│   │   │       │
+│   │   │       ├── layout/
+│   │   │       │   └── main.css
+│   │   │       │
+│   │   │       ├── utils.css
+│   │   │       ├── base.css
+│   │   │       └── main.css
+│   │   │
+│   │   ├── index.html
+│   │   └── 404.html
+│   │
+│   ├── profile/                          # Website cá nhân
+│   │   ├── src/
+│   │   │   ├── js/
+│   │   │   │   ├── app.js
+│   │   │   │   ├── theme-init.js
+│   │   │   │   ├── components/
+│   │   │   │   │   └── navigation.js
+│   │   │   │   │
+│   │   │   │   └── vendor/
+│   │   │   │       ├── LICENSE-qrcode.txt
+│   │   │   │       └── qrcode.min.js
+│   │   │   │
+│   │   │   └── styles/
+│   │   │       ├── abstracts/
+│   │   │       │   └── variables.css
+│   │   │       │
+│   │   │       ├── base/
+│   │   │       │   ├── reset.css
+│   │   │       │   └── typography.css
+│   │   │       │
+│   │   │       ├── components/
+│   │   │       │   ├── cursor.css
+│   │   │       │   └── modals.css
+│   │   │       │
+│   │   │       ├── layout/
+│   │   │       │   ├── fab.css
+│   │   │       │   ├── loader.css
+│   │   │       │   └── topbar.css
+│   │   │       │
+│   │   │       ├── agents/
+│   │   │       │   └── main.css
+│   │   │       │
+│   │   │       ├── base.css
+│   │   │       └── main.css
+│   │   │
+│   │   ├── index.html                   # Tương ứng ngochoang.html
+│   │   └── agents.html
+│   │
+│   └── agents/                           # Khu vực Agents độc lập
+│       └── src/
+│           └── (chưa có file)
+│
+├── packages/                             # Tài nguyên dùng chung
+│   ├── ui/
+│   ├── design/
+│   ├── shared/
+│   ├── config/
+│   └── utils/
+│
+├── infrastructure/
+│   ├── hosting/
+│   ├── deployment/
+│   └── environments/
+│
+├── tooling/
+│   ├── scripts/
+│   ├── generators/
+│   └── build/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── e2e/
+│   └── visual/
+│
+├── docs/
+│   ├── architecture/
+│   ├── standards/
+│   ├── guides/
+│   └── decisions/
+│
+├── .github/
+│
+├── .gitignore
+├── package.json
+└── README.md

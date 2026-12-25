@@ -1,0 +1,45 @@
+/*News toast*/
+.news-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.82rem;
+  width: 90%;
+  padding: 6px 14px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lift);
+  max-width: min(92vw, 640px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.news-toast strong { font-weight: 600; }
+.news-dot {
+  width: 8px; height: 8px; flex: none;
+  border-radius: 50%;
+  background: var(--clay);
+  animation: toastPulse 2.4s ease-in-out infinite;
+}
+@keyframes toastPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.news-close {
+  border: none;
+  background: transparent;
+  color: var(--ivory);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 999px;
+  opacity: 0.7;
+  transition: opacity 0.2s var(--ease), background 0.2s var(--ease);
+}
+.news-close:hover { opacity: 1; background: rgba(250, 249, 245, 0.12); }
+.news-toast.hidden { opacity: 0; transform: translate(-50%, -12px); pointer-events: none; }

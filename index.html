@@ -1,383 +1,294 @@
-<!DOCTYPE html>
-<html lang="vi" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <script src="./src/js/theme-init.js"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'self'; form-action 'none'" />
-  <title>Ngọc Hoàng — Product Designer &amp; Creative Developer</title>
-  <meta name="description" content="Trang BioLink cá nhân của Ngọc Hoàng — Product Designer &amp; Creative Developer tại TP. Hồ Chí Minh." />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)" />
-
-  <!-- Open Graph / Social Meta -->
-  <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Ngọc Hoàng — Product Designer &amp; Creative Developer" />
-  <meta property="og:description" content="Kết nối mạng xã hội, dự án nổi bật" />
-  <meta property="og:url" content="https://regish.online/" />
-  <meta property="og:image" content="https://regish.online/public/img/og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://regish.online/" />
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Ngọc Hoàng","url":"https://regish.online/","sameAs":["https://www.tiktok.com/@regish.dev","https://youtube.com/@devregish"]}
-  </script>
-
-  <!-- icon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./public/img/favicon-32.png" />
-  <link rel="apple-touch-icon" href="./public/img/apple-touch-icon.png" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
-  
-  <link rel="stylesheet" href="./src/styles/main.css">
-  <link rel="stylesheet" href="./src/styles/component/overlay/overlay.css">
-  <link rel="stylesheet" href="./src/styles/layout/header.css">
-  <link rel="stylesheet" href="./src/styles/utils.css">
-  <link rel="stylesheet" href="./src/styles/layout/fab.css">
-  <link rel="stylesheet" href="./src/styles/component/cursor.css">
-  <link rel="stylesheet" href="./src/styles/layout/loader.css">
-</head>
-<body>
-  <div id="loadingScreen" class="loading-screen" role="status" aria-live="polite">
-    <div class="loading-content">
-      <div class="three-body">
-        <div class="three-body__dot"></div>
-        <div class="three-body__dot"></div>
-        <div class="three-body__dot"></div>
-      </div><p class="loading-text">Đang tải...</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Noho is an AI assistant for work. Hand Noho a task, not just a question." />
+    <title>NoHo | The AI assistant for work</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles/base/typography.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/component/modals.css" />
+  </head>
+  <body>
+    <div class="news-toast" id="newsToast">
+      <span class="news-dot" aria-hidden="true"></span>
+      <span><strong>NoHo AI</strong>, not yet publicly released and is still under development, with an expected release date soon.</span>
+      <button class="news-close" id="newsClose" aria-label="Dismiss">×</button>
     </div>
-  </div>
 
-  <!-- Custom Desktop Cursor -->
-  <div id="customCursor" class="custom-cursor" aria-hidden="true"></div>
-
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="bg-radial-glow"></div>
-    <div class="bg-blob blob-1" data-parallax="0.03"></div>
-    <div class="bg-blob blob-2" data-parallax="-0.025"></div>
-    <div class="bg-blob blob-3" data-parallax="0.02"></div>
-    <div class="bg-noise"></div>
-  </div>
-
-  <header class="top-bar">
-    <nav class="top-bar-inner glass-surface" aria-label="top bar">
-      <button type="button" id="topQrBtn" class="icon-btn" aria-label="Mở mã QR và chia sẻ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"></path></svg></button>
-      
-      <div class="top-bar-title" id="topBarTitle">@devregish369_</div>
-
-      <div class="top-bar-actions">
-        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Chuyển chế độ Sáng / Tối" aria-pressed="false">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <button type="button" id="topShareBtn" class="icon-btn" aria-label="Chia sẻ hồ sơ">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-            <polyline points="16 6 12 2 8 6"></polyline>
-            <line x1="12" y1="2" x2="12" y2="15"></line>
-          </svg>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="app-shell">
-    <section class="profile-header" aria-label="Thông tin cá nhân">
-      <div class="avatar-stage stagger-item">
-        <div class="avatar-glow" aria-hidden="true"></div>
-        <div class="avatar-ring">
-          <img id="profileAvatar" src="./public/img/noho.webp" alt="Ảnh đại diện của Ngọc Hoàng" class="avatar-img" width="124" height="124" fetchpriority="high" />
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a class="logo" href="/" aria-label="Noho home">
+          <img src="/src/assets/images/noho_nobg.webp" alt="logo-icon">
+          <span>Noho</span>
+        </a>
+        <nav class="main-nav" id="mainNav" aria-label="Main">
+          <a href="#work">Product</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#usecases">Use cases</a>
+          <a href="#faq">FAQ</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-ghost" href="#login">Login</a>
+          <a class="btn btn-clay" href="#try">Try NoHo</a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span><span></span><span></span>
+          </button>
         </div>
-        <span class="status-badge-dot" title="Đang trực tuyến" aria-hidden="true"></span>
       </div>
-
-      <div class="profile-identity stagger-item">
-        <div class="name-row">
-          <h1 id="profileName" class="profile-name">Ngọc Hoàng</h1>
-          <span class="verified-badge" title="Tài khoản đã xác minh" aria-label="Đã xác minh">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l2.39 1.84 2.98-.32 1.15 2.77 2.68 1.37-.48 2.96L22 13.5l-1.28 2.88.48 2.96-2.68 1.37-1.15 2.77-2.98-.32L12 22l-2.39-1.84-2.98.32-1.15-2.77-2.68-1.37.48-2.96L2 13.5l1.28-2.88-.48-2.96 2.68-1.37 1.15-2.77 2.98.32L12 2zm-1.1 13.3l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2z"/>
-            </svg>
-          </span>
-        </div>
-        <p id="profileUsername" class="profile-username">@devregish369_</p>
-      </div>
-
-      <p id="profileBio" class="profile-bio stagger-item">Thiết kế sản phẩm &amp; Backend &amp; Android. Đam mê tối giản và trải nghiệm người dùng mượt mà.</p>
-
-      <div class="profile-meta stagger-item">
-        <span class="meta-pill glass-surface">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          <span id="profileLocation">TP. Hồ Chí Minh, Việt Nam</span>
-        </span>
-        <!-- <span class="meta-pill meta-online glass-surface">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="profileOnlineText">Đang hoạt động</span>
-        </span> -->
-      </div>
-
-      <!-- Quick Social Icon Bar -->
-      <div id="quickSocials" class="quick-socials stagger-item" aria-label="Liên kết nhanh mạng xã hội">
-        <a class="quick-social-btn ripple-target" href="https://tiktok.com/@regish.dev" title="TikTok" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.96a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.71a8.26 8.26 0 0 0 4.76 1.5V6.79a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-        <a class="quick-social-btn ripple-target" href="https://youtube.com/@devregish" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg></a>
-      </div>
-
-      <!-- Quick Action Pill Buttons -->
-      <div class="profile-actions stagger-item">
-        <button type="button" id="copyLinkBtn" class="action-pill action-primary ripple-target">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span>Sao chép Link</span>
-        </button>
-        <button type="button" id="openShareModalBtn" class="action-pill action-glass glass-surface ripple-target">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-          <span>Chia sẻ</span>
-        </button>
-      </div>
-    </section>
+    </header>
     
-    <section class="section-block reveal" aria-labelledby="musicHeading">
-      <div class="section-header">
-        <h2 id="musicHeading" class="section-title">Âm thanh</h2>
-        <span class="section-subtitle">Audio style</span>
-      </div>
-      <div class="music-card glass-surface" id="musicPlayer">
-        <div class="music-top">
-          <div class="album-cover-wrap">
-            <img id="musicCover" src="./public/img/music.jpg" alt="Ảnh bìa bài hát" class="album-cover" loading="lazy" />
-            <div class="equalizer" id="musicEqualizer" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
+    <div class="mobile-menu" id="mobileMenu" inert>
+      <ul class="menu-list">
+        <li class="menu-item" style="--i:0">
+          <button class="menu-row" type="button" aria-expanded="false">Product<span class="menu-plus" aria-hidden="true"></span></button>
+          <div class="menu-sub">
+            <div>
+              <a href="#work">Put Noho to work</a>
+              <a href="#stories">Customer stories</a>
+              <a href="#download">Download</a>
             </div>
           </div>
-          <div class="music-info">
-            <span class="music-badge">NOW PLAYING</span>
-            <h3 id="musicTitle" class="music-title">Ambient Chill</h3>
-            <p id="musicArtist" class="music-artist">Ngọc Hoàng · Synth</p>
-          </div>
-          <button type="button" id="musicPlayBtn" class="play-btn ripple-target" aria-label="Phát hoặc tạm dừng nhạc">
-            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5.14v14l11-7-11-7z"/>
-            </svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <rect x="6" y="4" width="4" height="16" rx="1.5"/>
-              <rect x="14" y="4" width="4" height="16" rx="1.5"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="music-progress-wrap">
-          <input type="range" id="musicProgress" class="ios-slider progress-slider" min="0" max="100" step="0.1" value="0" aria-label="Tiến độ bài hát" />
-          <div class="music-times">
-            <span id="musicCurrentTime">0:00</span>
-            <span id="musicDuration">0:00</span>
-          </div>
-        </div>
-
-        <div class="music-volume-wrap">
-          <button type="button" id="musicMuteBtn" class="volume-btn" aria-label="Tắt hoặc bật âm thanh">
-            <svg class="vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            </svg>
-            <svg class="vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <line x1="23" y1="9" x2="17" y2="15"></line>
-              <line x1="17" y1="9" x2="23" y2="15"></line>
-            </svg>
-          </button>
-          <input type="range" id="musicVolume" class="ios-slider volume-slider" min="0" max="100" value="75" aria-label="Âm lượng" />
-          <span id="musicModeTag" class="music-mode-tag">Audio Ready</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block reveal" aria-labelledby="featuredHeading">
-      <div class="section-header">
-        <h2 id="featuredHeading" class="section-title">Nổi bật</h2>
-        <span class="section-subtitle">Dự án chọn lọc</span>
-      </div>
-      <div id="featuredGrid" class="featured-grid">
-        <div class="featured-card">
-          <div class="featured-media">
-            <img src="./public/img/featured-glass.webp" alt="NohoAI" class="featured-img" loading="lazy" width="672" height="378" />
-            <div class="featured-gradient" aria-hidden="true"></div>
-            <span class="featured-badge">Featured</span>
-          </div>
-          <div class="featured-body">
-            <div class="featured-text">
-              <h3 class="featured-title">NohoAI</h3>
-              <p class="featured-desc">Đang phát triển.</p>
+        </li>
+        <li class="menu-item" style="--i:1">
+          <button class="menu-row" type="button" aria-expanded="false">Capabilities<span class="menu-plus" aria-hidden="true"></span></button>
+          <div class="menu-sub">
+            <div>
+              <a href="#capabilities">Change the way you work</a>
+              <a href="#connectors">Connectors</a>
+              <a href="#">Skills</a>
+              <a href="#">Projects</a>
             </div>
-            <span class="featured-cta">Sắp ra mắt</span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block reveal" aria-labelledby="linksHeading">
-      <div class="section-header">
-        <h2 id="linksHeading" class="section-title">Liên kết</h2>
-        <span class="section-subtitle" id="linksCountLabel">3 kênh</span>
-      </div>
-      <div id="linksList" class="links-list" role="list">
-        <a class="link-item ripple-target" role="listitem" href="https://www.tiktok.com/@regish.dev" target="_blank" rel="noopener noreferrer">
-          <span class="link-icon-box" style="background: linear-gradient(135deg, #111111, #2E2E32)" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.96a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.71a8.26 8.26 0 0 0 4.76 1.5V6.79a4.85 4.85 0 0 1-1-.1z"/></svg>
-          </span>
-          <span class="link-content">
-            <span class="link-title-row">
-              <span class="link-title">TikTok</span>
-            </span>
-            <span class="link-desc">@devregish</span>
-          </span>
-          <span class="link-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </a>
-        <a class="link-item ripple-target" role="listitem" href="https://youtube.com/@devregish" target="_blank" rel="noopener noreferrer">
-          <span class="link-icon-box" style="background: linear-gradient(135deg, #FF0000, #FF4D4D)" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
-          </span>
-          <span class="link-content">
-            <span class="link-title-row">
-              <span class="link-title">YouTube</span>
-            </span>
-            <span class="link-desc">@devregish</span>
-          </span>
-          <span class="link-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </a>
-        <a class="link-item ripple-target" role="listitem" href="https://discord.gg/hR6nAkBKyt" target="_blank" rel="noopener noreferrer">
-          <span class="link-icon-box" style="background: linear-gradient(135deg, #007aff 0%, #2D40F8 100%)" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          </span>
-          <span class="link-content">
-            <span class="link-title-row">
-              <span class="link-title">Discord</span>
-            </span>
-            <span class="link-desc">RegisH Studio</span>
-          </span>
-          <span class="link-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-        </a>
-      </div>
-    </section>
-    
-    <div class="fab">
-      <div class="fab-menu fab-socials" id="fabMenu">
-        <div class="fab-menu__items">
-          <button class="fab-menu__item" data-action="discord" aria-label="Discord"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-            <span>Discord</span>
-          </button>
-          <button class="fab-menu__item" data-action="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.96a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.71a8.26 8.26 0 0 0 4.76 1.5V6.79a4.85 4.85 0 0 1-1-.1z"/></svg>
-            <span>Tik Tok</span>
-          </button>
-          <button class="fab-menu__item" data-action="contact" aria-label="Hỗ trợ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span>Hỗ trợ</span>
-          </button>
-        </div>
-        <button class="fab-menu__main" id="fabMainBtn" aria-label="Mở menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-      </div>
-      <div class="fab-menu fab-noho">
-        <a href="./agents.html" class="fab-menu__main" id="fabTopBtn">
-          <img src="./public/img/rbg-noho.webp" alt="" width="52" height="52">
-        </a>
+        </li>
+        <li class="menu-item" style="--i:2">
+          <button class="menu-row" type="button" aria-expanded="false">Use cases<span class="menu-plus" aria-hidden="true"></span></button>
+          <div class="menu-sub">
+            <div>
+              <a href="#usecases">Marketing</a>
+              <a href="#usecases">Sales</a>
+              <a href="#usecases">Finance</a>
+              <a href="#usecases">Legal</a>
+            </div>
+          </div>
+        </li>
+        <li class="menu-item" style="--i:3">
+          <button class="menu-row" type="button" aria-expanded="false">Resources<span class="menu-plus" aria-hidden="true"></span></button>
+          <div class="menu-sub">
+            <div>
+              <a href="#">Docs</a>
+              <a href="#">API platform</a>
+              <a href="#">Release notes</a>
+            </div>
+          </div>
+        </li>
+        <li class="menu-item" style="--i:4"><a class="menu-row" href="#faq">FAQ</a></li>
+        <li class="menu-item" style="--i:5"><a class="menu-row" href="#pricing">Pricing</a></li>
+        <li class="menu-item" style="--i:6"><a class="menu-row" href="#login">Login</a></li>
+      </ul>
+      <div class="menu-footer" style="--i:7">
+        <a class="btn btn-outline" href="#download">Download</a>
+        <a class="btn btn-cream" href="#try">Try NoHo</a>
       </div>
     </div>
-    
-    <footer class="app-footer reveal">
-      <p id="footerText">Copyright NgocHoang © 2022-2026. All rights reserved.</p>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="hero">
+        <div class="hero-stage" id="heroStage">
+          <div class="hero-ring" id="heroRing" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="line"><em>Give</em></span>
+              <span class="line"><em>Noho</em></span>
+              <span class="line"><em>more</em></span>
+            </h1>
+            <p class="hero-sub">Hand Noho a task, not just a question. Tackle routines, tangled ideas, and big projects.</p>
+            <div class="hero-cta">
+              <a class="btn btn-start btn-lg" href="#try">Explore Noho</a>
+              <a class="btn btn-dl btn-lg" href="#download">
+                <svg fill="currentColor" width="20" height="20" viewBox="0 0 256 256" id="Flat" xmlns="http://www.w3.org/2000/svg"><path d="M172,156a8,8,0,1,1-8-8A7.99993,7.99993,0,0,1,172,156Zm-80-8a8,8,0,1,0,8,8A7.99993,7.99993,0,0,0,92,148Zm144,20v24a12.01375,12.01375,0,0,1-12,12H32a12.01375,12.01375,0,0,1-12-12V169.12893a109.42633,109.42633,0,0,1,37.18213-82.29L29.17139,58.82863a4.00026,4.00026,0,0,1,5.65722-5.65722L63.41016,81.753a106.64706,106.64706,0,0,1,64.20849-21.75244C127.74561,60,127.876,60,128.00342,60a107.15753,107.15753,0,0,1,64.77392,21.56592l28.394-28.394a3.99992,3.99992,0,0,1,5.65722,5.65625L199.01953,86.63723q2.67152,2.33862,5.21485,4.8623A107.27637,107.27637,0,0,1,236,168Zm-8,0A99.99959,99.99959,0,0,0,128.00244,68c-.11914,0-.23682,0-.35644.00049C72.70117,68.19045,28,113.55666,28,169.12893V192a4.00458,4.00458,0,0,0,4,4H224a4.00458,4.00458,0,0,0,4-4Z" /></svg>
+                Download for Android
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PILLARS ================= -->
+      <section class="pillars">
+        <div class="container pillars-grid">
+          <article class="pillar reveal">
+            <span class="pillar-num">01</span>
+            <h3>Take tasks off your desk</h3>
+            <p>Ask Noho for more than an answer: mine data, pull information together, or make a first draft. Get time back to make a call.</p>
+          </article>
+          <article class="pillar reveal">
+            <span class="pillar-num">02</span>
+            <h3>Turn ideas into something real</h3>
+            <p>Bring in a half-formed idea and get back a polished deck, working prototype, financial model, or draft you can edit and put your name on.</p>
+          </article>
+          <article class="pillar reveal">
+            <span class="pillar-num">03</span>
+            <h3>Extend what you can do</h3>
+            <p>Build on your ideas, clarify problems, uncover insights, expand logic, and take on work you couldn’t get to before.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= PUT Noho TO WORK (dark, department tabs) ================= -->
+      <section class="put-to-work" id="work">
+        <div class="container">
+          <div class="ptw-head">
+            <h2 class="reveal">Put Noho to work</h2>
+            <p class="section-sub reveal">
+              Hand off tasks on the go or on a schedule, steer from anywhere, and edit anything before it goes out.
+            </p>
+          </div>
+
+          <div class="dept-tabs reveal" id="deptTabs" role="tablist" aria-label="Departments"></div>
+
+          <div class="ptw-panel reveal" id="ptwPanel">
+            <div class="ptw-chat">
+              <div class="ptw-step">
+                <span class="ptw-step-label">1. The conversation</span>
+                <div class="ptw-messages" id="ptwMessages"></div>
+              </div>
+              <div class="ptw-step">
+                <span class="ptw-step-label">2. The result</span>
+                <div class="ptw-result" id="ptwResult"></div>
+              </div>
+            </div>
+            <aside class="ptw-side">
+              <div class="ptw-side-card">
+                <span class="side-time" id="ptwTime"></span>
+                <h3 id="ptwTitle"></h3>
+                <p id="ptwDesc"></p>
+                <div class="ptw-tools" id="ptwTools"></div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="connector-bar" aria-hidden="true">
+            <div class="connector-track" id="connectorTrack"></div>
+          </div>
+          <p class="connectors-note reveal">Browse <a href="#connectors">connectors</a> for the tools you already use.</p>
+        </div>
+      </section>
+
+      <!-- ================= CHANGE THE WAY YOU WORK ================= -->
+      <section class="change" id="capabilities">
+        <div class="container">
+          <h2 class="reveal">Change the way you work</h2>
+          <div class="change-grid" id="featureGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= ROLE PLAYGROUND ================= -->
+      <section class="role-playground" id="usecases">
+        <div class="container">
+          <h2 class="sr-only">See what Noho can do</h2>
+          <div class="role-prompt reveal" id="rolePrompt">
+            <h2 class="role-sentence">I’m in&nbsp;<span class="role-rotor" id="roleRotor">Marketing</span>&nbsp;and I need to make the&nbsp;<span class="role-task" id="roleTask">Campaign readout</span>.</h2>
+          </div>
+          <div class="role-tabs reveal" id="roleTabs" role="tablist" aria-label="Roles"></div>
+          <div class="role-cards reveal" id="roleCards"></div>
+        </div>
+      </section>
+
+      <!-- ================= STORIES ================= -->
+      <section class="stories" id="stories">
+        <div class="container">
+          <h2 class="reveal">Trusted by people like you</h2>
+          <div class="stories-layout">
+            <div class="story-main reveal">
+              <p class="story-quote" id="storyQuote"></p>
+              <p class="story-author" id="storyAuthor"></p>
+              <div class="story-controls">
+                <button class="story-arrow" id="storyPrev" aria-label="Previous story">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="story-arrow" id="storyNext" aria-label="Next story">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="story-dots" id="storyDots"></div>
+              </div>
+            </div>
+            <div class="story-side" id="storySide"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="faq" id="faq">
+        <div class="container faq-inner">
+          <h2 class="reveal">FAQ</h2>
+          <div class="faq-list reveal" id="faqList"></div>
+        </div>
+      </section>
+
+      <!-- ================= FINAL CTA ================= -->
+      <section class="cta-final" id="try">
+        <div class="container cta-inner">
+          <h2 class="reveal">Don’t know where to start? Ask Noho.</h2>
+          <p class="reveal">Noho works with you to tackle your most complex challenges.</p>
+          <div class="hero-cta reveal" id="pricing">
+            <a class="btn btn-cream btn-lg" href="#try">Try Noho</a>
+            <a class="btn btn-outline-light btn-lg" href="#download">Download</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="download">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="logo logo-light" href="#" aria-label="Noho home">
+              <img src="/src/assets/images/nh-icon.png" class="ngochoang-footer-img" alt="nhicon">
+              <span>Noho</span>
+            </a>
+            <div class="footer-cta">
+              <a class="btn btn-cream" href="#try">Get started on web</a>
+              <a class="btn btn-outline-light" href="#download">Download for Android</a>
+            </div>
+          </div>
+          <nav class="footer-nav" id="footerNav" aria-label="Footer"></nav>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-bottom-content">
+            <a href="#">
+              <img src="/src/assets/images/nh-icon.png" class="footer-img" alt="nhicon">
+              NgocHoang
+            </a>
+            <p>© 2026 NgocHoang P13N</p>
+          </div>
+          <div class="divider"></div>
+          <div class="footer-socials">
+            <p>social network</p>
+            <div class="socials-links">
+              <a href="#"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.6 0.75H15.054L9.694 6.89L16 15.25H11.063L7.196 10.175L2.771 15.25H0.316L6.049 8.68L0 0.75H5.063L8.558 5.39L12.6 0.75ZM11.74 13.77H13.1L4.324 2.145H2.865L11.74 13.77Z" fill="currentColor"></path></svg></a>
+              <a href="#"><svg width="20" height="20" viewBox="0 0 976.98 1082" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M770.35,500.35c-1.35-156.85-86.39-251.37-230.02-251.37-95.87,0-176.5,43.36-218.85,112.47l92.82,64.71c24.05-37.94,57.25-69.45,118.23-69.45,68.77,0,104.34,38.28,114.5,109.42-33.2-5.08-66.4-7.79-100.61-7.79-185.65,0-273.05,84.02-273.05,195.13s87.4,179.55,216.14,179.55c141.27,0,225.62-95.19,260.18-213.09,35.91,16.26,60.64,54.2,60.64,111.12,0,152.45-175.82,235.45-324.88,235.45-219.86,0-363.5-144.32-363.5-379.08,0-287.62,190.05-471.91,445.48-471.91,171.42,0,256.11,75.21,313.7,176.16l94.86-66.4C913.31,94.5,773.4,1,563.36,1,228.65,1,1,238.48,1,583.01c0,315.06,222.91,497.99,488.51,497.99,219.52,0,441.42-128.05,441.42-347.24,0-114.5-65.72-190.39-160.58-233.41h0ZM485.44,718.85c-48.44,0-91.13-23.04-91.13-65.38,0-66.74,81.98-87.06,162.27-87.06,30.49,0,60.3,2.03,86.72,7.79-18.97,86.72-75.21,144.66-157.87,144.66h0Z" fill="currentColor"></path></svg></a>
+              <a href="#"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.388 2.555C15.058 2.742 15.584 3.28 15.768 3.965C16.11 5.22 16.11 7.844 16.11 7.844C16.11 7.844 16.11 10.468 15.768 11.723C15.584 12.408 15.058 12.946 14.388 13.133C13.165 13.484 8.11 13.484 8.11 13.484C8.11 13.484 3.054 13.484 1.832 13.133C1.162 12.946 0.636 12.408 0.452 11.723C0.11 10.468 0.11 7.844 0.11 7.844C0.11 7.844 0.11 5.22 0.452 3.965C0.636 3.28 1.162 2.742 1.832 2.555C3.054 2.204 8.11 2.204 8.11 2.204C8.11 2.204 13.165 2.204 14.388 2.555ZM10.61 7.844L6.51 10.23V5.458L10.61 7.844Z" fill="currentColor"></path></svg></a>
+              <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+            </div>
+          </div>
+          <button class="language" aria-label="Language: Vietnamese">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="region" aria-hidden="true">
+              <path d="M7.2705 3.0498C11.1054 1.5437 15.4369 3.42942 16.9473 7.26367C18.4585 11.1003 16.5729 15.4359 12.7363 16.9473C8.89982 18.4583 4.56416 16.5736 3.05272 12.7373C1.54288 8.90435 3.42282 4.57201 7.25194 3.05663C7.25547 3.05522 7.25914 3.05413 7.26269 3.05273C7.26523 3.05172 7.26795 3.05079 7.2705 3.0498ZM8.64159 14.5283C8.05764 14.958 7.56418 15.4198 7.17772 15.8896C8.21355 16.3858 9.37633 16.6096 10.5508 16.5098C10.2224 16.2862 9.89754 16.0029 9.58202 15.6748C9.26312 15.3432 8.94744 14.9583 8.64159 14.5283ZM13.1572 12.5351C12.5305 12.6659 11.8818 12.8585 11.2275 13.1162C10.5729 13.3741 9.96666 13.6758 9.41894 14.0078C9.6946 14.3937 9.97385 14.7371 10.2539 15.0283C10.7036 15.4959 11.1332 15.8156 11.5117 15.9863C11.8879 16.1559 12.1765 16.1643 12.3935 16.0791C12.6107 15.9936 12.8179 15.7903 12.9775 15.4092C13.1379 15.0262 13.2342 14.4991 13.2441 13.8506C13.2503 13.4466 13.2187 13.0053 13.1572 12.5351ZM3.63768 8.51855C3.34594 9.76629 3.4167 11.1121 3.92186 12.3945C4.42675 13.6762 5.29203 14.7083 6.35546 15.4219C6.82009 14.8304 7.4201 14.2628 8.12694 13.748C7.6691 12.9972 7.2458 12.1466 6.88378 11.2275C6.52163 10.3082 6.25055 9.397 6.07323 8.53515C5.20566 8.64053 4.38055 8.63422 3.63768 8.51855ZM16.081 12.3828C15.4777 12.3027 14.8015 12.3016 14.081 12.3857C14.1506 12.9087 14.1838 13.4053 14.1767 13.8652C14.1698 14.3208 14.124 14.75 14.0361 15.1377C14.9636 14.4096 15.6617 13.4524 16.081 12.3828ZM11.0947 6.7705C10.4885 7.14026 9.82394 7.47239 9.11425 7.75195C8.40436 8.03157 7.69176 8.2418 6.99608 8.38476C7.16147 9.17591 7.41289 10.0225 7.75292 10.8857C8.09272 11.7483 8.48601 12.5376 8.90429 13.2285C9.51056 12.8587 10.176 12.5276 10.8857 12.248C11.5954 11.9685 12.3075 11.7572 13.0029 11.6143C12.8376 10.8236 12.5869 9.97794 12.2471 9.11523C11.907 8.25206 11.5133 7.46188 11.0947 6.7705ZM13.6426 4.57714C13.178 5.16855 12.5788 5.73625 11.8721 6.25097C12.3302 7.00222 12.754 7.85307 13.1162 8.77245C13.4782 9.69152 13.7485 10.6024 13.9258 11.4639C14.7932 11.3584 15.6185 11.3649 16.3613 11.4805C16.6528 10.233 16.5841 8.88752 16.0791 7.60546C15.5738 6.32297 14.707 5.29067 13.6426 4.57714ZM5.9619 4.86327C5.03547 5.59096 4.33712 6.54756 3.91796 7.6162C4.52106 7.69641 5.19677 7.69821 5.91698 7.61425C5.84736 7.09104 5.81616 6.59385 5.82323 6.13378C5.83026 5.679 5.87418 5.25038 5.9619 4.86327ZM8.48827 4.01367C8.11174 3.8439 7.82256 3.83644 7.60546 3.92187C7.38849 4.0075 7.182 4.20998 7.02245 4.59081C6.86212 4.97369 6.76585 5.50006 6.75585 6.14843C6.74965 6.55226 6.78027 6.99382 6.84179 7.46386C7.46863 7.33317 8.11803 7.14252 8.77245 6.88476C9.42675 6.62702 10.0316 6.32305 10.5791 5.9912C10.3036 5.6057 10.0259 5.26167 9.74608 4.9707C9.29651 4.50322 8.8667 4.18435 8.48827 4.01367ZM12.8223 4.10937C11.7866 3.61351 10.6234 3.3904 9.44921 3.49023C9.77744 3.71355 10.1026 3.99633 10.418 4.32421C10.7368 4.65579 11.0526 5.04068 11.3584 5.4707C11.9424 5.04095 12.4358 4.57931 12.8223 4.10937Z"></path>
+            </svg>
+            <span class="current-language">Vietnamese</span>
+          </button>
+        </div>
+      </div>
     </footer>
-  </main>
 
-  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
-    <div class="modal-sheet glass-surface" id="shareModalSheet">
-      <div class="modal-handle" aria-hidden="true"></div>
-      <div class="modal-header">
-        <h2 id="shareModalTitle" class="modal-title">Chia sẻ hồ sơ</h2>
-        <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Đóng cửa sổ chia sẻ">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <div class="qr-card">
-        <div class="qr-frame">
-          <canvas id="qrCanvas" width="184" height="184" aria-label="Mã QR truy cập nhanh hồ sơ"></canvas>
-        </div>
-        <p class="qr-caption">Quét mã QR bằng Camera</p>
-        <p id="modalUrlPreview" class="qr-url-preview"></p>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" id="modalCopyBtn" class="modal-btn modal-btn-primary ripple-target">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span>Sao chép đường dẫn</span>
-        </button>
-        <button type="button" id="modalNativeShareBtn" class="modal-btn modal-btn-secondary ripple-target">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-            <polyline points="16 6 12 2 8 6"></polyline>
-            <line x1="12" y1="2" x2="12" y2="15"></line>
-          </svg>
-          <span>Chia sẻ qua hệ thống</span>
-        </button>
-      </div>
-    </div>
-  </div>
-  
-  <div id="dynamicMusicPill" class="dynamic-pill" role="region" aria-label="Trình phát nhạc thu gọn" hidden>
-    <img id="pillCover" class="pill-cover" src="./public/img/yeubangmat.jpg" alt="Ảnh bìa bài hát" />
-    <div class="pill-meta">
-      <span id="pillTitle" class="pill-title">Ambient Chill</span>
-      <span id="pillArtist" class="pill-artist">Ngọc Hoàng · Synth</span>
-    </div>
-    <div class="pill-equalizer" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
-    </div>
-    <button type="button" id="pillPlayBtn" class="pill-play-btn" aria-label="Phát hoặc tạm dừng nhạc">
-      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M8 5.14v14l11-7-11-7z"/>
-      </svg>
-      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <rect x="6" y="4" width="4" height="16" rx="1.5"/>
-        <rect x="14" y="4" width="4" height="16" rx="1.5"/>
-      </svg>
-    </button>
-  </div>
-
-  <div id="iosToast" class="ios-toast glass-surface" role="status" aria-live="polite" hidden>
-    <span class="toast-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"></polyline>
-      </svg>
-    </span>
-    <span id="toastMessage" class="toast-message">Đã sao chép liên kết</span>
-  </div>
-  
-  <script type="module" src="./src/js/app.js" defer></script>
-  <script src="./src/js/component/navigation.js" defer></script>
-</body>
+    <script src="./src/js/app.js"></script>
+    <script src="./src/js/component/nav.js"></script>
+  </body>
 </html>
