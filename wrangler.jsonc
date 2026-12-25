@@ -1,5 +1,8 @@
-name = "nohoai"
-compatibility_date = "2026-12-25"
-
-[assets]
-directory = "./"
+{
+  "name": "nohoai",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
