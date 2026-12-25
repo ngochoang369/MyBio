@@ -2,7 +2,9 @@
 @import url('/src/styles/abstracts/colors.css');
 @import url('/src/styles/base/typography.css');
 :root {
+  --font-ngochoang: "NHoangSerif", system-ui, sans-serif;
   --font-lokChar: "losevkaCharon", system-ui, sans-serif;
+  --font-eduhand: "eduhand", system-ui, sans-serif;
   --font-serif: "Lora", Georgia, serif;
   --font-sans: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
 
