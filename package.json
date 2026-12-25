@@ -1,7 +1,7 @@
 {
-  "name": "mybio",
+  "name": "NohoAI",
   "version": "1.0.0",
-  "description": "Trang BioLink cá nhân của Ngọc Hoàng",
+  "description": "Trợ lý Al cho công việc – Noho",
   "private": true,
   "scripts": {
     "start": "npx serve ."
