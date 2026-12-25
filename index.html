@@ -9,9 +9,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles/abstracts/variables.css" />
     <link rel="stylesheet" href="./src/styles/base/typography.css" />
     <link rel="stylesheet" href="./src/styles/main.css" />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/component/button.css" />
     <link rel="stylesheet" href="./src/styles/component/modals.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ngochoang369/Files@1.0.0/Form-chat-agents.css" />
   </head>
   <body>
     <div class="news-toast" id="newsToast">
@@ -237,10 +241,40 @@
         <div class="container cta-inner">
           <h2 class="reveal">Don’t know where to start? Ask Noho.</h2>
           <p class="reveal">Noho works with you to tackle your most complex challenges.</p>
-          <div class="hero-cta reveal" id="pricing">
-            <a class="btn btn-cream btn-lg" href="#try">Try Noho</a>
-            <a class="btn btn-outline-light btn-lg" href="#download">Download</a>
+          <form class="composer-card" id="promptForm">
+            <div class="prompt-row">
+              <label for="promptInput" class="sr-only">Nhập ý tưởng</label>
+              <textarea
+                id="promptInput"
+                class="prompt-input"
+                placeholder="Ask Noho anything..."
+                rows="3"
+              ></textarea>
+            </div>
+    
+            <div class="composer-footer">
+              <div class="tool-actions">
+                <button class="icon-btn" type="button" data-tool="attach" aria-pressed="false" aria-label="Đính kèm tệp">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21.44 11.05l-8.49 8.49a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+                <button class="icon-btn" type="button" data-tool="web" aria-pressed="false" aria-label="Tìm kiếm web">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+                </button>
+              </div>
+    
+              <button class="send-btn" id="sendBtn" type="submit" aria-label="Gửi">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" style="width: 1em;height: 1em;vertical-align: middle;overflow: hidden;" fill="currentColor" version="1.1" viewBox="0 0 1024 1024"><path d="M868 545.5L536.1 163a31.96 31.96 0 0 0-48.3 0L156 545.5a7.97 7.97 0 0 0 6 13.2h81c4.6 0 9-2 12.1-5.5L474 300.9V864c0 4.4 3.6 8 8 8h60c4.4 0 8-3.6 8-8V300.9l218.9 252.3c3 3.5 7.4 5.5 12.1 5.5h81c6.8 0 10.5-8 6-13.2z" /></svg>
+              </button>
+            </div>
+          </form>
+    
+          <div class="suggestion-row" role="group" aria-label="Gợi ý nhanh">
+            <button class="chip-btn" type="button" data-preset="Create An Image">Create An Image</button>
+            <button class="chip-btn" type="button" data-preset="Analyse Data">Analyse Data</button>
+            <button class="chip-btn" type="button" data-preset="More">More</button>
           </div>
+    
+          <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
         </div>
       </section>
     </main>
@@ -250,7 +284,7 @@
         <div class="footer-top">
           <div class="footer-brand">
             <a class="logo logo-light" href="#" aria-label="Noho home">
-              <img src="/src/assets/images/nh-icon.png" class="ngochoang-footer-img" alt="nhicon">
+              <img src="/src/assets/images/noho_nobg.webp" class="noho-footer-img" alt="noho_icon">
               <span>Noho</span>
             </a>
             <div class="footer-cta">
@@ -290,5 +324,43 @@
 
     <script src="./src/js/app.js"></script>
     <script src="./src/js/component/nav.js"></script>
+    <script>
+const promptInput=document.getElementById("promptInput");const sendBtn=document.getElementById("sendBtn");const promptForm=document.getElementById("promptForm");const statusToast=document.getElementById("statusToast");const chips=Array.from(document.querySelectorAll(".chip-btn"));const toolBtns=Array.from(document.querySelectorAll(".icon-btn"));
+function syncSendState() {
+  sendBtn.classList.toggle('has-text', promptInput.value.trim().length > 0);
+}
+promptInput.addEventListener('input', syncSendState);
+chips.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const preset = chip.dataset.preset;
+    chips.forEach((c) => c.classList.toggle('active', c === chip));
+    if (preset === 'More') {
+      return;
+    }
+    promptInput.value = `${preset}: `;
+    promptInput.focus();
+    syncSendState();
+  });
+});
+toolBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const next = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(next));
+    statusToast.textContent = `${btn.getAttribute('aria-label')}: ${next ? 'bật' : 'tắt'}.`;
+  });
+});
+promptForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const text = promptInput.value.trim();
+  if (!text) {
+    statusToast.textContent = 'The field must not be left blank.';
+    promptInput.focus();
+    return;
+  }
+  statusToast.textContent = `Coming soon!`;
+  promptInput.value = '';
+  syncSendState();
+});
+    </script>
   </body>
 </html>

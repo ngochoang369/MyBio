@@ -1,5 +1,6 @@
-@import url('/src/styles/abstracts/variables.css');
-@import url('/src/styles/base/reset.css');
-@import url('./base.css');
-@import url('/src/styles/component/nav.css');
-@import url('/src/styles/component/button.css');
+@import url('../styles/base/reset.css');
+@import url('../styles/component/nav.css');
+.container {
+  width: min(1200px, 100% - 48px);
+  margin-inline: auto;
+}

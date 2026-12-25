@@ -1,18 +1,20 @@
 /*News toast*/
 .news-toast {
   position: fixed;
-  top: 14px;
+  top: auto;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 90;
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--ink);
-  color: var(--ivory);
-  font-size: 0.82rem;
+  background: var(--theme-background-section);
+  border: 0.1px solid var(--border-color);
+  color: var(--line);
+  font-size: 0.72rem;
   width: 90%;
-  padding: 6px 14px;
+  padding: 6px 8px;
   border-radius: 14px;
   box-shadow: var(--shadow-lift);
   max-width: min(92vw, 640px);
