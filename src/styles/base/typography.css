@@ -1,4 +1,4 @@
 /* nor*/
-@font-face{font-family:'losevkaCharon';src:url('/src/assets/fonts/IosevkaCharon-Regular.ttf') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'losevkaCharon';src:url('/src/assets/fonts/IosevkaCharon-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 /* bold*/
-@font-face{font-family:'losevkaCharon';src:url('/src/assets/fonts/IosevkaCharon-Bold.ttf') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'losevkaCharon';src:url('/src/assets/fonts/IosevkaCharon-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
