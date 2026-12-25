@@ -280,7 +280,7 @@ const footerCols = [
   },
   {
     title: "Terms · Privacy",
-    links: ["About us", "Careers", "News", "Trust center", "Contact"],
+    links: [],
   },
 ];
 
