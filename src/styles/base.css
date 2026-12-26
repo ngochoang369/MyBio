@@ -880,11 +880,6 @@
   flex-direction: column;
 }
 
-.footer-socials p {
-  padding-bottom: 6px;
-  font-size: 16px;
-}
-
 .socials-links {
   display: flex;
   gap: 14px;
