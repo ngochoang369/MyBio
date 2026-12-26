@@ -31,8 +31,6 @@ document.addEventListener("keydown", (e) => {
     toggle.focus();
   }
 });
-
-// Xoay ngang / phóng to màn hình: tự đóng menu
 window.matchMedia("(min-width: 761px)").addEventListener("change", (e) => {
   if (e.matches) setMenu(false);
 });
