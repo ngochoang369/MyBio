@@ -45,22 +45,3 @@
   background: transparent;
 }
 .btn-outline-light:hover { border-color: var(--ivory); background: rgba(250, 249, 245, 0.08); transform: translateY(-1px); }
-
-
-.btn-language {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 45px;
-  padding: 0 10px 0 8px;
-  border: 1px solid rgba(250, 249, 245, 0.12);
-  border-radius: 14px;
-  background: none;
-  color: var(--line);
-  font-family: var(--font-eduhand);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}

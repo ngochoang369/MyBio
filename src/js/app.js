@@ -242,41 +242,51 @@ const footerCols = [
   {
     title: "Products",
     links: [
-      "Noho app",
+      "Noho",
       "Noho Code",
-      "Noho in Chrome",
-      "Noho for Excel",
-      "Noho for mobile",
+      "Downloads",
+      "Noho Security",
+      "Code Preview",
+      "Pricing",
+      "Login",
     ],
   },
   {
     title: "Capabilities",
     links: [
-      "Connectors",
       "Skills",
-      "Projects",
+      "Plugin",
       "Artifacts",
       "Model Context Protocol",
     ],
   },
   {
-    title: "Solutions",
+    title: "Extensions",
     links: [
-      "Marketing",
-      "Sales",
-      "Finance",
-      "Human resources",
-      "Legal",
-      "Product",
+      "Noho in Chrome",
+      "Noho for Excel",
+      "Noho for Workspace",
     ],
   },
   {
+    title: "Models",
+    links: [
+      "Atlas",
+      "Forge",
+      "Pulse",
+      "Spark"],
+  },
+  {
+    title: "Enterprise",
+    links: ["Overview"],
+  },
+  {
     title: "Resources",
-    links: ["Docs", "API platform", "Pricing", "Download", "Release notes"],
+    links: ["Docs", "API platform", "Pricing", "Release notes"],
   },
   {
     title: "Company",
-    links: ["About us", "Careers", "News", "Trust center", "Contact"],
+    links: ["Careers", "News", "Trust center"],
   },
   {
     title: "Terms · Privacy",
