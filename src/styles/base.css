@@ -130,7 +130,7 @@
 
 /* ---------- Pillars ---------- */
 .pillars {
-  background: var(--bg);
+  background: var(--theme-background-ink);
   padding: 72px 0 96px;
   border-bottom: 0.5px solid var(--border-color)
 }

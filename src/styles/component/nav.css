@@ -2,7 +2,7 @@
 .mobile-menu { display: none; }
 
 .site-header, .site-header.scrolled {
-  background: var(--bg);
+  background: var(--theme-background-ink);
   border-bottom: 0.1px solid var(--border-color);
   position: sticky;
   top: 0;
@@ -53,7 +53,7 @@
     --nav-h: 68px;
   }
   
-  .site-header { background: var(--bg); border-bottom: 0.1px solid var(--border-color); }
+  .site-header { background: var(--theme-background-ink); border-bottom: 0.1px solid var(--border-color); }
   .site-header .logo { color: var(--line); }
   .main-nav, .header-actions .btn { display: none; }
   html.menu-open .site-header { background: var(--nav-bg); border-color: transparent; }
