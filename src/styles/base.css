@@ -2,7 +2,7 @@
 .hero {
   padding: 60px 0 40px;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--theme-background-ink);
 }
 
 .hero-stage {
